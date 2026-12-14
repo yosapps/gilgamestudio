@@ -9,6 +9,16 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+it('uses the public build snapshot without fetching when SSR has no key', async () => {
+  const request = vi.fn();
+  vi.stubGlobal('fetch', request);
+  vi.stubEnv('ITCHIO_API_KEY', '');
+  const snapshot = [{ title: 'Icons', min_price: 500 }];
+  vi.stubEnv('ITCHIO_PUBLIC_ASSETS', JSON.stringify(snapshot));
+  expect(await getAssets()).toEqual(snapshot);
+  expect(request).not.toHaveBeenCalled();
+});
+
 it('returns only public studio assets without account statistics', async () => {
   vi.stubEnv('ITCHIO_API_KEY', 'test');
   const asset = {
