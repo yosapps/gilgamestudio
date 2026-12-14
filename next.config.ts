@@ -32,16 +32,22 @@ export default async function nextConfig(phase: string): Promise<NextConfig> {
   if (phase !== PHASE_PRODUCTION_BUILD) return config;
   const key = process.env.ITCHIO_API_KEY?.trim();
   if (!key) {
-    console.warn('[itch.io] No build key. Live server credentials required.');
+    console.info(
+      '[itch.io] Using live public profile without a build snapshot.',
+    );
     return config;
   }
   // Amplify Hosting supplies the key at build time. Only embed public fields.
-  const assets = await fetchPublicAssets(key);
-  console.info(`[itch.io] Public assets at build time: ${assets.length}`);
+  const assets = await fetchPublicAssets(key).catch(() => {
+    console.warn('[itch.io] Snapshot unavailable. Using live public profile.');
+    return null;
+  });
+  if (assets)
+    console.info(`[itch.io] Public assets at build time: ${assets.length}`);
   return {
     ...config,
     // The persistent Turbopack cache can retain build environment values.
     experimental: { turbopackFileSystemCacheForBuild: false },
-    env: { ITCHIO_PUBLIC_ASSETS: JSON.stringify(assets) },
+    env: assets ? { ITCHIO_PUBLIC_ASSETS: JSON.stringify(assets) } : {},
   };
 }

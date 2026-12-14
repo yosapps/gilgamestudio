@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-const project = z.object({
+export const project = z.object({
   published: z.literal(true),
   classification: z.literal('assets'),
   title: z.string().min(1),

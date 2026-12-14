@@ -9,14 +9,70 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it('uses the public build snapshot without fetching when SSR has no key', async () => {
-  const request = vi.fn();
+it('falls back to the snapshot when the profile is unavailable', async () => {
+  const request = vi
+    .fn()
+    .mockResolvedValue(new Response(null, { status: 503 }));
   vi.stubGlobal('fetch', request);
   vi.stubEnv('ITCHIO_API_KEY', '');
   const snapshot = [{ title: 'Icons', min_price: 500 }];
   vi.stubEnv('ITCHIO_PUBLIC_ASSETS', JSON.stringify(snapshot));
   expect(await getAssets()).toEqual(snapshot);
-  expect(request).not.toHaveBeenCalled();
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+it('refreshes from the public profile without a key, excluding games and external links', async () => {
+  vi.stubEnv('ITCHIO_API_KEY', '');
+  vi.stubEnv('ITCHIO_PUBLIC_ASSETS', '[]');
+  const studio = 'https://gilgamestudio.itch.io';
+  const page = (category: string, price?: number) => {
+    const item = { '@id': 'https://itch.io/' + category };
+    const offer = price ? { price, priceCurrency: 'JPY' } : undefined;
+    return new Response(
+      [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { item },
+            { item: { '@id': item['@id'] + '/free' } },
+          ],
+        },
+        { '@type': 'Product', name: 'Crafting', offers: offer },
+      ]
+        .map(
+          (block) =>
+            '<script type="application/ld+json">' +
+            JSON.stringify(block) +
+            '</script>',
+        )
+        .join(''),
+    );
+  };
+  const request = vi
+    .fn()
+    .mockResolvedValueOnce(
+      new Response(
+        [
+          studio + '/paid',
+          studio + '/free',
+          studio + '/game',
+          'https://other.itch.io/icons',
+          studio + '/paid',
+        ]
+          .map(
+            (url) => '<a class="title game_link" href="' + url + '">Icons</a>',
+          )
+          .join(''),
+      ),
+    )
+    .mockResolvedValueOnce(page('game-assets', 980))
+    .mockResolvedValueOnce(page('game-assets'))
+    .mockResolvedValueOnce(page('games'));
+  vi.stubGlobal('fetch', request);
+  expect((await getAssets())?.map((asset) => asset.min_price)).toEqual([
+    980, 0,
+  ]);
+  expect(request).toHaveBeenCalledTimes(4);
 });
 
 it('returns only public studio assets without account statistics', async () => {
@@ -38,7 +94,7 @@ it('returns only public studio assets without account statistics', async () => {
   expect(await getAssets()).toEqual([asset]);
 });
 
-it('distinguishes missing credentials and outages from an empty catalog', async () => {
+it('distinguishes outages from an empty catalog', async () => {
   const request = vi
     .fn()
     .mockResolvedValueOnce(new Response(null, { status: 503 }))
@@ -46,8 +102,6 @@ it('distinguishes missing credentials and outages from an empty catalog', async 
   vi.stubGlobal('fetch', request);
   vi.stubEnv('ITCHIO_API_KEY', '');
   expect(await getAssets()).toBeNull();
-  expect(request).not.toHaveBeenCalled();
   vi.stubEnv('ITCHIO_API_KEY', 'test');
-  expect(await getAssets()).toBeNull();
   expect(await getAssets()).toEqual([]);
 });
