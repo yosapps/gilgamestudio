@@ -1,0 +1,147 @@
+{
+  "title": "ゲームづくりの素材を集めた「Assets」ページを公開しました",
+  "excerpt": "鉱石をひとつ拾ったら、何を作りますか？　Gilgame studioの公式サイトに、ゲーム制作に使える素材を集めた「Assets」ページができました。最初にお届けするのは、採掘と錬金術がテーマのドット絵アイコンです。",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "道具袋の中に、紫の結晶がひとつ"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "洞窟の奥で見つけた紫の結晶。町に持ち帰って売ろうか、それとも工房で別の素材と混ぜてみようか。そんなふうに、道具袋を開いたところから冒険の続きを想像するのが好きです。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "ゲームをつくるときも、空っぽの道具袋にアイコンをひとつ置いてみると、「これをどこで拾えるようにしよう？」「ふたつ集めたら何ができるかな？」と、遊びのアイデアが浮かんできます。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "まずは、無料の20点でお試しを"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "「Mining & Alchemy Icons — Free Sample」には、32×32ピクセルのアイコンを20点収録しました。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "たとえば、画面に小さな枠を3つ並べてみてください。左のふたつには材料を、右のひとつにはできあがるものを。右の枠を「？」で隠しておけば、初めての調合がちょっとした謎解きになりそうです。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "採集から精錬、錬金術、クラフトまで、工程ごとに絵を使い分けたい方には、64点入りの「Mine to Mixture」もご用意しました。価格は500円です。"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "素材を探しに行こう"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Assetsページの検索欄に「採掘」と入れてみてください。英語のタイトルでも、日本語で探せます。「無料」で絞り込むと、サンプルがすぐに見つかります。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "気になる素材があったら、カードからitch.ioの配布ページへどうぞ。ダウンロードの前に、そちらで利用条件もご確認ください。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "あなたのゲームでは、あの紫の結晶が何に変わるのでしょう。ギルガメと一緒に、楽しみにしています。"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Assetsでゲーム素材を見る",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://www.gilgamestudio.com/assets"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "category": "お知らせ",
+  "tags": [
+    "Assets",
+    "ドット絵",
+    "ゲーム制作",
+    "itch.io"
+  ],
+  "seo_title": "ゲームづくりの素材を集めた「Assets」ページを公開しました",
+  "seo_description": "鉱石をひとつ拾ったら、何を作りますか？　Gilgame studioの公式サイトに、ゲーム制作に使える素材を集めた「Assets」ページができました。最初にお届けするのは、採掘と錬金術がテーマのドット絵アイコンです。",
+  "slug": "assets-launch",
+  "cover_url": "/art/assets-launch.webp",
+  "status": "draft",
+  "published_at": null
+}

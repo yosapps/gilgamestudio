@@ -1,0 +1,136 @@
+{
+  "title": "Introducing Assets, our new home for game art",
+  "excerpt": "What would you make with a single piece of ore? Our new Assets page brings Gilgame studio’s game art together in one place. We’re starting with pixel art icons for mining and alchemy.",
+  "content": {
+    "type": "doc",
+    "content": [
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "A purple crystal in your bag"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Deep in a cave, you find a purple crystal. Do you sell it back in town or take it to the workshop and mix it with something else? I love how opening an inventory can get you thinking about where to go next."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "It works when you’re making a game, too. Drop one icon into an empty inventory and the questions start coming. Where should the player find it? What happens if they collect two?"
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Try the 20 free icons"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Mining & Alchemy Icons — Free Sample includes 20 icons, each 32 × 32 pixels."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Try lining up three slots on the screen. Put ingredients in the first two and the result in the third. Now cover that last slot with a question mark. Suddenly, your first crafting recipe is a little puzzle."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "For a wider selection, Mine to Mixture includes 64 icons for gathering, refining, alchemy and crafting. The pack costs JPY 500."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "attrs": {
+          "level": 2
+        },
+        "content": [
+          {
+            "type": "text",
+            "text": "Find a starting point"
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Search for “mining” on the Assets page, or choose “Free” to go straight to the sample. Open a card to visit itch.io, where you can check the license terms before downloading."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "What will that purple crystal become in your game? Gilgame and I can’t wait to find out."
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "content": [
+          {
+            "type": "text",
+            "text": "Browse game assets",
+            "marks": [
+              {
+                "type": "link",
+                "attrs": {
+                  "href": "https://www.gilgamestudio.com/en/assets"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "category": "News",
+  "tags": [
+    "Assets",
+    "Pixel art",
+    "Game development",
+    "itch.io"
+  ],
+  "seo_title": "Introducing Assets, our new home for game art",
+  "seo_description": "What would you make with a single piece of ore? Our new Assets page brings Gilgame studio’s game art together in one place. We’re starting with pixel art icons for mining and alchemy.",
+  "locale": "en",
+  "is_published": false
+}
