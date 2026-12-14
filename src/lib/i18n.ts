@@ -4,6 +4,7 @@ export const dictionaries = {
   ja: {
     navigation: {
       games: 'Games',
+      assets: 'Assets',
       minigames: 'Mini games',
       discoveries: 'Gilgame discoveries',
       journal: 'Journal',

@@ -2647,7 +2647,8 @@ html[lang='en'] .about-preview h2 {
 }
 @media (max-width: 480px) {
   .site-header nav {
-    gap: 8px;
+    gap: 4px;
+    font-size: clamp(10px, 2.9vw, 12px);
   }
   .site-header .brand {
     font-size: 16px;

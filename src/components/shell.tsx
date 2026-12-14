@@ -34,6 +34,7 @@ export async function Header() {
       <nav aria-label={t('メインナビゲーション')}>
         <Link href="/games">{messages.navigation.games}</Link>
         <Link href="/minigames">{messages.navigation.minigames}</Link>
+        <Link href="/assets">{messages.navigation.assets}</Link>
         <Link href="/blog">{messages.navigation.journal}</Link>
         <Link href="/about">{messages.navigation.about}</Link>
         <Link className="nav-contact" href="/contact">
@@ -69,6 +70,7 @@ export async function Footer() {
         </Link>
         <Link href="/discover">{messages.navigation.discoveries}</Link>
         <Link href="/minigames">{messages.navigation.minigames}</Link>
+        <Link href="/assets">{messages.navigation.assets}</Link>
         <Link href="/games">{messages.navigation.games}</Link>
         <Link href="/blog">{messages.navigation.journal}</Link>
         <Link href="/about">{messages.navigation.about}</Link>

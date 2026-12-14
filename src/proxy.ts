@@ -2,7 +2,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { localeCookie, resolveLocale } from '@/lib/locale';
 const publicPath =
-  /^\/(?:$|games(?:\/|$)|blog(?:\/|$)|about$|contact$|press$|discover$|minigames(?:\/|$)|feed\.xml$)/;
+  /^\/(?:$|games(?:\/|$)|assets$|blog(?:\/|$)|about$|contact$|press$|discover$|minigames(?:\/|$)|feed\.xml$)/;
 export async function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   const english = pathname === '/en' || pathname.startsWith('/en/');
@@ -82,6 +82,7 @@ export const config = {
     '/press',
     '/discover',
     '/minigames/:path*',
+    '/assets',
     '/feed.xml',
     '/admin/:path*',
     '/login',
