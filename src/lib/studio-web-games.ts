@@ -5,9 +5,9 @@ export const SURVIVORS_SLUG = 'gilgame-survivors';
 // Keep the old directory so Godot's browser-local save namespace stays stable.
 export const SURVIVORS_LEGACY_PLAY_URL =
   '/web-games/gilgame-survivors/v0.1.0/index.html';
-export const SURVIVORS_PLAY_URL = SURVIVORS_LEGACY_PLAY_URL + '?v=0.2.0';
+export const SURVIVORS_PLAY_URL = SURVIVORS_LEGACY_PLAY_URL + '?v=0.3.0';
 const date = '2026-12-25T14:00:00Z';
-const updated = '2026-12-25T16:00:00Z';
+const updated = '2026-12-25T22:55:00Z';
 const cover = '/art/gilgame-survivors/cover.png';
 
 export function studioWebGame(locale: Locale): Game {
@@ -17,11 +17,11 @@ export function studioWebGame(locale: Locale): Game {
     slug: SURVIVORS_SLUG,
     title: 'GILGAME SURVIVORS',
     description: en
-      ? 'Guardian of the Star Crystal. Protect the crystal with Gilgame in an original survival action roguelite. The v0.2 update adds auto mode, expanded skills and a new star forge. Play free in your browser.'
-      : '星結晶の守り手。ギルガメと星結晶を守るサバイバーアクション。v0.2で自動モード・武器・工房・スマホ操作を大幅強化。ブラウザで無料プレイ！',
+      ? 'Guardian of the Star Crystal. Protect the crystal with Gilgame in an original survival action roguelite. The v0.3 update adds an escalating endless mode alongside auto mode, expanded skills and the star forge. Play free in your browser.'
+      : '星結晶の守り手。ギルガメと星結晶を守るサバイバーアクション。v0.3でエンドレスモードを追加。自動モードにも対応。ブラウザで無料プレイ！',
     body: en
-      ? 'Collect crystals, level up, and build a unique combination of six weapons and six accessories. Explore three regions, battle elites and bosses, and evolve twenty weapons. Select from sixteen support items.\n\nTen-minute expeditions, three difficulty levels, eighteen permanent upgrades, unlockable auto mode, and a bestiary encourage repeat play. Auto mode moves, evades and selects random skills.\n\nControls: WASD / arrow keys, Space to dash, P or Esc to pause. Touch controls and controller input are included. Landscape mode is recommended on phones. Progress saves locally in your browser. Japanese UI; mobile device performance has not yet been verified. The first load downloads approximately 32 MB of Godot runtime.'
-      : 'かわいらしい精霊たちの群れを退け、結晶を集めてレベルアップ！ 武器20種・進化20種、補助装備16種から自分だけのビルドを組み立てます。\n\n草原・雪原・古代遺跡の3フィールド、10分＋最終ボス、難易度3段階、宝箱・祭壇・18種の永久強化・図鑑など、繰り返し遊ぶ楽しさを用意しました。星の工房で自動モードを解放すると、敵を回避しながら移動・結晶回収・ランダムスキル選択を自動化できます。\n\nWASD／矢印キーで移動、SPACEでダッシュ、P／ESCで休憩。コントローラー・タッチ操作にも対応し、スマホは専用のジョイスティックと大きなダッシュボタン、軽量エフェクト設定に対応。横画面推奨です。セーブは端末内。初回プレイ時にGodotの実行エンジン約32MBを取得します。現時点では開発版で、スマホ実機の動作・難易度は今後調整します。',
+      ? 'Collect crystals, level up, and build a unique combination of six weapons and six accessories. Explore three regions, battle elites and bosses, and evolve twenty weapons. Select from sixteen support items.\n\nTen-minute expeditions and an endless mode with rising enemy strength and recurring bosses, three difficulty levels, eighteen permanent upgrades, unlockable auto mode, and a bestiary encourage repeat play. Endless best times are saved separately per region and difficulty. Auto mode moves, evades and selects random skills.\n\nControls: WASD / arrow keys, Space to dash, P or Esc to pause. Touch controls and controller input are included. Landscape mode is recommended on phones. Progress saves locally in your browser. Japanese UI; mobile device performance has not yet been verified. The first load downloads approximately 32 MB of Godot runtime.'
+      : 'かわいらしい精霊たちの群れを退け、結晶を集めてレベルアップ！ 武器20種・進化20種、補助装備16種から自分だけのビルドを組み立てます。\n\n草原・雪原・古代遺跡の3フィールド、10分＋最終ボスの通常モードと、時間無制限で敵が強くなり続けるエンドレスモード、難易度3段階、宝箱・祭壇・18種の永久強化・図鑑など、繰り返し遊ぶ楽しさを用意しました。エンドレスではボスも繰り返し出現し、フィールド・難易度別に最高生存時間を保存。星の工房で自動モードを解放すると、敵を回避しながら移動・結晶回収・ランダムスキル選択を自動化できます。\n\nWASD／矢印キーで移動、SPACEでダッシュ、P／ESCで休憩。コントローラー・タッチ操作にも対応し、スマホは専用のジョイスティックと大きなダッシュボタン、軽量エフェクト設定に対応。横画面推奨です。セーブは端末内。初回プレイ時にGodotの実行エンジン約32MBを取得します。現時点では開発版で、スマホ実機の動作・難易度は今後調整します。',
     cover_url: cover,
     genre: en ? 'Survival action roguelite' : 'サバイバーアクション',
     source_genre: 'サバイバーアクション',
