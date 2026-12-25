@@ -85,9 +85,13 @@ function extract(zip, wanted) {
 await fs.mkdir(target, { recursive: true });
 // Validate game pack and shell consistency even when the engine is already cached.
 const html = await fs.readFile(path.join(target, 'index.html'), 'utf8');
-const pck = await fs.stat(path.join(target, 'index.pck'));
+const packName = 'index-v0.2.0.pck';
+const pckBytes = await fs.readFile(path.join(target, packName));
+const pck = { size: pckBytes.length };
+check(sha(pckBytes) === 'b8db616f6576197b9ea5f63024c2234653bcf4f42e9fa5e1f8c7b2ffaa5333a5', 'Published v0.2 game pack checksum differs');
 check(
-  html.includes('"index.pck":' + pck.size),
+  html.includes('"' + packName + '":' + pck.size) &&
+    html.includes('"mainPack":"' + packName + '"'),
   'Godot shell/pack sizes differ',
 );
 if (await existingValid()) {
