@@ -29,7 +29,7 @@ export default async function AssetsPage() {
     <div className={'page-wrap ' + styles.page}>
       <div className="page-intro">
         <p className="eyebrow">
-          <Boxes size={18} /> GAME DEVELOPMENT KIT
+          <Boxes size={18} /> ITCH.IO ASSET CATALOG
         </p>
         <h1>
           Assets<span className="violet">.</span>
