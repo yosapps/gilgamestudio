@@ -1,3 +1,4 @@
+import { SURVIVORS_PLAY_URL, SURVIVORS_SLUG } from './studio-web-games';
 import type { Game, Post, PostTranslation, GameTranslation } from './types';
 import type { Locale } from './locale';
 export function localePath(value: string, locale: Locale): string {
@@ -58,6 +59,9 @@ export function primaryAction(game: Game) {
     game.external_links.find((l) => /Steam|itch|demo|体験版/i.test(l.label))
       ?.url;
   if (!chosen) return null;
+  if (game.slug === SURVIVORS_SLUG && chosen === SURVIVORS_PLAY_URL) {
+    return { label: 'ブラウザで遊ぶ', url: SURVIVORS_PLAY_URL };
+  }
   const steam = (() => {
     try {
       const url = new URL(chosen);

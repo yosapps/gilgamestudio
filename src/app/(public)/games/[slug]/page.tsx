@@ -77,6 +77,7 @@ export default async function GameDetail({
         <div className="detail-cover">
           <Image
             src={g.cover_url}
+            unoptimized={g.cover_url.startsWith('/art/gilgame-survivors/')}
             alt={`${g.title} ${t('キービジュアル')}`}
             fill
             priority
@@ -142,6 +143,7 @@ export default async function GameDetail({
               <a href={src} target="_blank" rel="noopener noreferrer" key={i}>
                 <Image
                   src={src}
+                  unoptimized={src.startsWith('/art/gilgame-survivors/')}
                   alt={`${g.title} ${t('スクリーンショット')} ${i + 1}`}
                   width={1200}
                   height={700}

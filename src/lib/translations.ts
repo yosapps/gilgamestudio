@@ -99,6 +99,7 @@ export const english: Record<string, string> = {
   作品: 'Game',
   Steamでウィッシュリストに追加: 'Wishlist on Steam',
   体験版を遊ぶ: 'Play the demo',
+  ブラウザで遊ぶ: 'Play in browser',
   購入する: 'Buy the game',
   冒険のつづきを受け取る: 'Follow the next adventure',
   'RSSで新しい記事をチェックできます。':

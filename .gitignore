@@ -7,3 +7,8 @@ test-results/
 .docker/
 *.tsbuildinfo
 tmp/
+
+# Verified official runtime is generated during the build (never committed).
+/public/web-games/gilgame-survivors/v*/index.js
+/public/web-games/gilgame-survivors/v*/index.wasm
+/public/web-games/gilgame-survivors/v*/index.audio*.js
