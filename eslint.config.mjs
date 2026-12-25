@@ -12,6 +12,7 @@ export default defineConfig([
     'test-results/**',
     'tmp/**',
     'next-env.d.ts',
+    'public/web-games/gilgame-survivors/v*/index*.js',
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,

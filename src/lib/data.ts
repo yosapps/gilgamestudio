@@ -13,6 +13,7 @@ import type {
 import type { Locale } from './locale';
 import { getLocale } from './locale-server';
 import { localizeGame, localizePost } from './localized-content';
+import { withStudioWebGames } from './studio-web-games';
 // Anonymous client only: never cache an administrator session or a draft.
 const publicDb = () =>
   createClient(
@@ -115,9 +116,12 @@ export async function getPosts(locale?: Locale): Promise<Post[]> {
 export async function getGames(locale?: Locale): Promise<Game[]> {
   const selected = locale || (await getLocale());
   const games = await getBaseGames();
-  if (selected === 'ja') return games;
+  if (selected === 'ja') return withStudioWebGames(games, selected);
   const translations = new Map(
     (await getGameTranslations()).map((item) => [item.game_id, item]),
   );
-  return games.map((game) => localizeGame(game, translations.get(game.id)));
+  return withStudioWebGames(
+    games.map((game) => localizeGame(game, translations.get(game.id))),
+    selected,
+  );
 }

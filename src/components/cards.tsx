@@ -17,6 +17,7 @@ export async function GameCard({
         {game.cover_url && (
           <Image
             src={game.cover_url}
+            unoptimized={game.cover_url.startsWith('/art/gilgame-survivors/')}
             alt={`${game.title} ${t('コンセプトアート')}`}
             fill
             sizes="(max-width: 760px) 100vw, 65vw"
