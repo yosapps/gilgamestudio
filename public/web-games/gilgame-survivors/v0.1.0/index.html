@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>GILGAME SURVIVORS | Gilgame Studio</title>
+		<title>Gilgame Survivors</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -92,6 +92,29 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<meta name="theme-color" content="#081625">
+<style>
+#gilgame-mobile-hint{display:none;position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;color:#eaf6ff;text-align:center;font:600 15px system-ui,sans-serif;pointer-events:none;z-index:10}
+#gilgame-fullscreen{display:none;position:fixed;bottom:max(8px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#14283d;color:#f9d78e;border:1px solid #a6b9c5;border-radius:8px;padding:7px 15px;font:600 14px system-ui,sans-serif;z-index:10}
+@media (pointer:coarse) and (orientation:portrait){#gilgame-mobile-hint{display:block}#gilgame-fullscreen.available{display:block;bottom: max(28px,env(safe-area-inset-bottom))}}
+@media (pointer:coarse) and (orientation:landscape){#gilgame-fullscreen.available{display:block;font-size:11px;padding:4px 8px;left:46%;bottom:3px;opacity:.78}}
+:fullscreen #gilgame-fullscreen{display:none!important}
+body{overscroll-behavior:none}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  if(!matchMedia('(pointer: coarse)').matches && !navigator.maxTouchPoints)return;
+  const hint=document.createElement('div');hint.id='gilgame-mobile-hint';hint.textContent='横画面にすると、より遊びやすくなります';document.body.append(hint);
+  const button=document.createElement('button');button.id='gilgame-fullscreen';button.type='button';button.textContent='全画面';
+  if(document.documentElement.requestFullscreen && document.fullscreenEnabled){
+    button.className='available';document.body.append(button);
+    button.addEventListener('click',async()=>{
+      try{await document.documentElement.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape');}catch(_){}
+      document.getElementById('canvas')?.focus();
+    });
+  }
+});
+</script>
 
 	</head>
 	<body>
@@ -111,7 +134,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":526012,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index-v0.2.0.pck","experimentalVK":false,"fileSizes":{"index-v0.2.0.pck":627772,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

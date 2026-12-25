@@ -1,14 +1,16 @@
 # Runtime art / attribution
 
-- Hero: studio's approved Gilgame Pixel Pet art (2026-12-15), idle/front run/right run/left run/rear pose extracted and resized to the runtime atlas; the attached blue turtle reference sheet guides the design. No added teeth or tail.
+- Hero: user-supplied blue turtle pixel reference sheet (2026-12-25), actual main pose, six right-facing run frames and rear pose isolated from the sheet; left is mirrored, front face paired with the existing studio Pixel Pet body. No added teeth or tail.
 - Enemies: Gilgame Game Assets 2D Vol.03 Chibi Monster Parade, selected 18 original PixelLab-generated monsters. Runtime atlases contain movement and death samples.
-- Weapon / passive icons and cast effects: Gilgame Game Assets My Assets / Skills-01 Icons and Effects, selected 18 icons and ten effects.
+- Weapon / passive icons and cast effects: Gilgame Game Assets My Assets / Skills-01 Icons and Effects, selected 36 icons and 20 effects.
 - Meadow decoration: Gilgame Game Assets Verdant Harvest v1.1, four selected crop sprites.
-- Font: Noto Sans CJK, subset of system Noto Sans CJK Regular. See assets/FONT-LICENSE.txt (SIL Open Font License and package notices).
+- Fonts: Noto Sans CJK Regular and Noto Serif CJK Bold (title), subsets. See assets/FONT-LICENSE.txt (SIL Open Font License and package notices).
 - Gameplay logic, layout, visual ornaments, synthetic short sound cues: original Gilgame Survivors implementation. No third-party music, copyrighted game sprites, maps, or soundtracks.
 - All sprite atlases are runtime-integrated private source assets; this game is not a standalone asset redistribution package. No original paid pack ZIP is bundled.
 
-`tools/prepare_art.py` documents exactly which previously produced source packs were selected.
+`tools/prepare_art.py` documents exactly which previously produced source packs were selected. Run `tools/prepare_reference_hero.py <reference.png>` after the original atlas generation to apply the v0.2 design.
+
+
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues

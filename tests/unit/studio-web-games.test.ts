@@ -3,6 +3,7 @@ import {
   studioWebGame,
   withStudioWebGames,
   SURVIVORS_PLAY_URL,
+  SURVIVORS_LEGACY_PLAY_URL,
 } from '@/lib/studio-web-games';
 import { primaryAction } from '@/lib/features';
 
@@ -24,4 +25,8 @@ it('does not duplicate a published CMS game with the same slug', () => {
 it('does not allow arbitrary relative URLs from other records', () => {
   const game = { ...studioWebGame('ja'), slug: 'other' };
   expect(primaryAction(game)).toBeNull();
+});
+
+it("keeps old game URLs compatible and opens the current release", () => {
+  expect(primaryAction({...studioWebGame("ja"), primary_url:SURVIVORS_LEGACY_PLAY_URL})?.url).toBe(SURVIVORS_PLAY_URL);
 });
