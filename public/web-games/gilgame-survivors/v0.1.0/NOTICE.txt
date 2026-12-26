@@ -16,7 +16,12 @@
 - The resonance diagram, hit sparks, critical numbers, meteor trails, attack telegraphs, progress bars and other interface ornaments are drawn in GDScript. Sound cues still use the original synthesizer. No paid generation service was used.
 - UI glyphs were regenerated from Noto Sans CJK JP Regular (Debian `fonts-noto-cjk`, face 0 of `NotoSansCJK-Regular.ttc`). Run `python3 tools/subset_font.py` with FontTools installed after editing Japanese UI text. The existing logo subset is unchanged. See `assets/FONT-LICENSE.txt`.
 
+## v0.5.1
 
+- The front and rear in-game poses in `assets/hero.png` were designed from this project's Gilgame reference with the built-in image generation tool, then packed into rows 1 and 4 of the existing Godot sprite atlas. The title and side-running frames are unchanged. The forehead gem appears only on front-facing and side views. The historical hero preparation script above predates these new rows.
+- `assets/woodland.png` contains twelve original pixel-art props created for the three regions with the built-in image generation tool. The runtime sheet packs the props with region-tinted contact shadows. These replace the older Verdant Harvest crop sprites in the field.
+- `assets/ground_0.png`, `assets/ground_1.png` and `assets/ground_2.png` are original, tileable landscapes generated offline by `godot --headless --script res://tools/bake_ground.gd`. No ground image generation runs during play. `field.gd` places the scenery and draws the ambient particles.
+- The mobile shot and shard markers are generated in GDScript. The UI font subset was refreshed using the font sources above. No new monster, other game's art, external paid API, or music was used.
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
