@@ -1,3 +1,4 @@
+import { isStudioWebArt } from '@/lib/studio-web-games';
 import { alternates, localePath, primaryAction } from '@/lib/features';
 import { getLocale, getTranslator } from '@/lib/locale-server';
 import { getGames, getPosts, siteUrl } from '@/lib/data';
@@ -77,7 +78,7 @@ export default async function GameDetail({
         <div className="detail-cover">
           <Image
             src={g.cover_url}
-            unoptimized={g.cover_url.startsWith('/art/gilgame-survivors/')}
+            unoptimized={isStudioWebArt(g.cover_url)}
             alt={`${g.title} ${t('キービジュアル')}`}
             fill
             priority
@@ -143,7 +144,7 @@ export default async function GameDetail({
               <a href={src} target="_blank" rel="noopener noreferrer" key={i}>
                 <Image
                   src={src}
-                  unoptimized={src.startsWith('/art/gilgame-survivors/')}
+                  unoptimized={isStudioWebArt(src)}
                   alt={`${g.title} ${t('スクリーンショット')} ${i + 1}`}
                   width={1200}
                   height={700}
