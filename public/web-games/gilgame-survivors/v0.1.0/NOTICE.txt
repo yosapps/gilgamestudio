@@ -10,6 +10,13 @@
 
 `tools/prepare_art.py` documents exactly which previously produced source packs were selected. Run `tools/prepare_enemy_expansion.py <monster-pack.zip>` for the additional 18 rows. Run `tools/prepare_reference_hero.py <reference.png>` after the original atlas generation to apply the v0.2 design.
 
+## v0.5
+
+- No new character, monster, music or third-party game assets. The unchanged Gilgame hero and 36 creature sprites use the sources above. The title features existing rare enemies. Workshop and journal icons reuse the skills atlas.
+- The resonance diagram, hit sparks, critical numbers, meteor trails, attack telegraphs, progress bars and other interface ornaments are drawn in GDScript. Sound cues still use the original synthesizer. No paid generation service was used.
+- UI glyphs were regenerated from Noto Sans CJK JP Regular (Debian `fonts-noto-cjk`, face 0 of `NotoSansCJK-Regular.ttc`). Run `python3 tools/subset_font.py` with FontTools installed after editing Japanese UI text. The existing logo subset is unchanged. See `assets/FONT-LICENSE.txt`.
+
+
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues

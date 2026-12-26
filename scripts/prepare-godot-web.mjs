@@ -85,10 +85,10 @@ function extract(zip, wanted) {
 await fs.mkdir(target, { recursive: true });
 // Validate game pack and shell consistency even when the engine is already cached.
 const html = await fs.readFile(path.join(target, 'index.html'), 'utf8');
-const packName = 'index-v0.4.0.pck';
+const packName = 'index-v0.5.0.pck';
 const pckBytes = await fs.readFile(path.join(target, packName));
 const pck = { size: pckBytes.length };
-check(sha(pckBytes) === 'c95415d7f2bd7443af44d10a139abf6e27489b1311e09e3bd5b184a354ebde3d', 'Published v0.4 game pack checksum differs');
+check(sha(pckBytes) === '7c73972a572d1de07b2c310ab33cf102175138c9d5069acc94a07e807e09e1cf', 'Published v0.5 game pack checksum differs');
 check(
   html.includes('"' + packName + '":' + pck.size) &&
     html.includes('"mainPack":"' + packName + '"'),
