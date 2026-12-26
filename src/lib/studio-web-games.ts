@@ -50,10 +50,58 @@ export function studioWebGame(locale: Locale): Game {
   };
 }
 
-// The studio's shipped browser game remains visible without a Supabase migration.
-// A published CMS record of the same slug takes precedence, never duplicate rows.
+// Satoyama retains its own published origin so existing local saves and the
+// static Vercel game files stay separate from this Next.js site.
+export const SATOYAMA_SLUG = 'satoyama-village';
+export const SATOYAMA_PLAY_URL = 'https://satoyama-village-preview.vercel.app/';
+const SATOYAMA_ART = '/art/satoyama-village/';
+
+export function satoyamaWebGame(locale: Locale): Game {
+  const en = locale === 'en';
+  return {
+    id: 'f839dd48-35e5-59bb-8b3a-53cdcc54b8d4',
+    slug: SATOYAMA_SLUG,
+    title: en ? 'Satoyama Village' : '里山町',
+    description: en
+      ? 'Explore a living rural Japanese town, with rice fields, scattered homes, 100 households and 217 simulated residents. Drive, work, meet neighbors and discover the countryside at your own pace. Free browser prototype.'
+      : '田んぼと山に囲まれた日本の田舎町で、自由な暮らしを楽しもう。100世帯・217人の住民が生活する3Dオープンワールド。仕事、ドライブ、買い物、散策を自分のペースで。ブラウザで無料プレイ！',
+    body: en
+      ? 'Visit Satoyama Village, an original rural sandbox set among rice paddies, winding roads, old Japanese homes and mountain scenery. Residents have individual daily routines, such as commuting, going to school, shopping, cooking and talking with neighbors. The town changes with the time of day and weather. Explore on foot or drive around, visit accessible buildings, earn money from local jobs and discover community locations.\n\nThe v8 update adds harvest work, convenience-store shifts, cleaning and pond fishing, a shrine and park, resident relationships and timed local events, more natural traffic and refueling, a minimap and improved touch controls.\n\nThis is a work-in-progress, single-player browser prototype. The game opens in a new tab at its existing host, where progress saves locally. Use PC keyboard/mouse or the on-screen mobile controls; mobile performance and controls may vary by device. Landscape orientation is recommended.'
+      : '田んぼ、曲がりくねった道、古い住宅、山々が広がるオリジナルの田舎生活サンドボックス。住民は通勤・通学、買い物、食事、散歩、挨拶など、それぞれの生活リズムを持っています。朝・夕方・夜、天気の変化とともに変わる町を探索しましょう。徒歩やドライブで自由に移動し、建物に入ったり、仕事でお金を稼いだり、町の人々と交流できます。\n\nv8では収穫、コンビニ、清掃、池釣りの仕事を追加。神社、公園、池、住民との親しさやお願い、時間限定イベント、交通と給油、ミニマップ、設定、タッチ操作を改善しました。\n\n開発中のシングルプレイ向けブラウザ体験版です。「ブラウザで遊ぶ」を押すと既存の公開ゲームを別タブで開き、進行は端末内に保存します。PCのキーボード・マウス、スマホの画面内操作に対応。スマホは横画面推奨です。端末によって読み込み・動作速度が異なります。',
+    cover_url: SATOYAMA_ART + 'day.jpg',
+    genre: en ? 'Rural open-world life simulation' : '田舎生活オープンワールド',
+    source_genre: '田舎生活オープンワールド',
+    content_locale: locale,
+    development_status: 'プロトタイプ',
+    status: 'published',
+    sort_order: -2,
+    release_date: null,
+    tags: en
+      ? ['Browser game', 'Open world', 'Life simulation']
+      : ['ブラウザゲーム', 'オープンワールド', '生活シミュレーション'],
+    technologies: ['Godot 4.8', 'GDScript', 'WebGL 2'],
+    screenshots: ['day', 'evening', 'traffic', 'life', 'interior', 'touch'].map(
+      (name) => SATOYAMA_ART + name + '.jpg',
+    ),
+    trailer_url: '',
+    primary_action: 'demo',
+    primary_url: SATOYAMA_PLAY_URL,
+    external_links: [],
+    created_at: '2026-12-26T22:26:00Z',
+    updated_at: '2026-12-26T22:26:00Z',
+  };
+}
+
+// All shipped browser games remain visible without a Supabase migration.
+// Published CMS records of matching slugs take precedence independently.
 export function withStudioWebGames(games: Game[], locale: Locale): Game[] {
-  return games.some((game) => game.slug === SURVIVORS_SLUG)
-    ? games
-    : [studioWebGame(locale), ...games];
+  const slugs = new Set(games.map((game) => game.slug));
+  const additions = [studioWebGame(locale), satoyamaWebGame(locale)].filter(
+    (game) => !slugs.has(game.slug),
+  );
+  return [...additions, ...games];
+}
+
+export function isStudioWebArt(url: string): boolean {
+  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART);
 }

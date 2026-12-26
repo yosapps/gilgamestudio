@@ -1,3 +1,4 @@
+import { isStudioWebArt } from '@/lib/studio-web-games';
 import { getTranslator } from '@/lib/locale-server';
 import Image from 'next/image';
 import Link from '@/components/localized-link';
@@ -17,7 +18,7 @@ export async function GameCard({
         {game.cover_url && (
           <Image
             src={game.cover_url}
-            unoptimized={game.cover_url.startsWith('/art/gilgame-survivors/')}
+            unoptimized={isStudioWebArt(game.cover_url)}
             alt={`${game.title} ${t('コンセプトアート')}`}
             fill
             sizes="(max-width: 760px) 100vw, 65vw"
