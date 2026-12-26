@@ -103,7 +103,33 @@ body{overscroll-behavior:none}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
-  if(!matchMedia('(pointer: coarse)').matches && !navigator.maxTouchPoints)return;
+  const mobile=matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+  const canvas=document.getElementById('canvas');
+  function fitCanvas(){
+    const w=innerWidth, h=innerHeight;
+    if(!w || !h)return;
+    const ratio=devicePixelRatio || 1;
+    // Bound the backing buffer on dense phones. Input maps through the CSS rectangle.
+    const scale=mobile ? Math.min(ratio,1.5,1152/Math.max(w,h),648/Math.min(w,h)) : ratio;
+    const width=Math.round(w*scale), height=Math.round(h*scale);
+    if(canvas.width!==width)canvas.width=width;
+    if(canvas.height!==height)canvas.height=height;
+    canvas.style.width=w+'px';
+    canvas.style.height=h+'px';
+  }
+  fitCanvas();
+  let resizeFrame;
+  addEventListener('resize',()=>{
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame=requestAnimationFrame(fitCanvas);
+  });
+  if(!mobile)return;
+  const runKey='gilgame-survivors.run.1:'+location.pathname;
+  window.GilgameRun={
+    read(){try{return sessionStorage.getItem(runKey)||'';}catch(_){return '';}},
+    write(value){try{sessionStorage.setItem(runKey,value);}catch(_){}},
+    clear(){try{sessionStorage.removeItem(runKey);}catch(_){}}
+  };
   const hint=document.createElement('div');hint.id='gilgame-mobile-hint';hint.textContent='横画面にすると、より遊びやすくなります';document.body.append(hint);
   const button=document.createElement('button');button.id='gilgame-fullscreen';button.type='button';button.textContent='全画面';
   if(document.documentElement.requestFullscreen && document.fullscreenEnabled){
@@ -134,7 +160,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index-v0.5.0.pck","experimentalVK":false,"fileSizes":{"index-v0.5.0.pck":718656,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"mainPack":"index-v0.5.1.pck","args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-v0.5.1.pck":958760,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
