@@ -22,6 +22,11 @@
 - `assets/woodland.png` contains twelve original pixel-art props created for the three regions with the built-in image generation tool. The runtime sheet packs the props with region-tinted contact shadows. These replace the older Verdant Harvest crop sprites in the field.
 - `assets/ground_0.png`, `assets/ground_1.png` and `assets/ground_2.png` are original, tileable landscapes generated offline by `godot --headless --script res://tools/bake_ground.gd`. No ground image generation runs during play. `field.gd` places the scenery and draws the ambient particles.
 - The mobile shot and shard markers are generated in GDScript. The UI font subset was refreshed using the font sources above. No new monster, other game's art, external paid API, or music was used.
+
+## v0.6.0
+
+- `assets/fin.png` and `assets/sora.png`: new original pixel art, generated with the built-in image tool from the studio-approved FIN/SORA reference sheets in `yukiohori/gilgame-game-assets` (PR #21) and this project's existing Gilgame atlas as style reference. FIN is mint-jade with lavender wings and leaf tail; SORA is navy with sky-blue curl and feathered wings. Twelve source poses per character, packed into five facing rows (left mirrored, row 0 reuses the side row), four frames per row, 64×72 cells, 72-color palette and crisp transparency. `tools/pack_friend_sprites.py` performs the runtime packing. No unrelated game art or paid external API used.
+- UI is rendered with existing GDScript controls and Noto Sans CJK JP; updated the existing font subset, license unchanged.
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
