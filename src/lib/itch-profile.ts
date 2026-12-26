@@ -8,7 +8,7 @@ async function readPage(url: string, signal: AbortSignal) {
     headers: { 'Accept-Language': 'en' },
     cache: 'no-store',
     redirect: 'error',
-    signal,
+    signal: AbortSignal.any([signal, AbortSignal.timeout(5000)]),
   });
   if (!response.ok) throw new Error('itch.io profile unavailable');
   return response.text();
@@ -16,21 +16,31 @@ async function readPage(url: string, signal: AbortSignal) {
 
 // The public project page has separate schema.org breadcrumbs and product data.
 function readAsset(html: string, url: string, cover?: string): Asset | null {
-  const blocks = Array.from(
-    html.matchAll(
-      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi,
+  const blocks = [
+    ...html.matchAll(
+      /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
     ),
-    (match) => JSON.parse(match[1]),
-  );
+  ]
+    .flatMap((match) => {
+      try {
+        const parsed = JSON.parse(match[1]);
+        return Array.isArray(parsed) ? parsed : [parsed];
+      } catch {
+        return [];
+      }
+    })
+    .filter((block) => block && typeof block === 'object');
   const categories = blocks.find(
     (b) => b['@type'] === 'BreadcrumbList',
   )?.itemListElement;
   if (!categories?.length) throw new Error('Missing project category');
   const ids = categories.map(
-    (entry: { item: Record<string, string> }) => entry.item['@id'],
+    (entry: { item?: Record<string, string> | string }) =>
+      typeof entry.item === 'string' ? entry.item : entry.item?.['@id'],
   );
   if (!ids.includes('https://itch.io/game-assets')) return null;
   const product = blocks.find((b) => b['@type'] === 'Product');
+  if (!product) throw new Error('Missing project metadata');
   const offer = product?.offers;
   const price =
     offer?.priceCurrency === 'JPY' && /^\d+$/.test(offer.price)
@@ -54,8 +64,10 @@ function readAsset(html: string, url: string, cover?: string): Asset | null {
   });
 }
 
-export async function fetchProfileAssets(): Promise<Asset[]> {
-  const signal = AbortSignal.timeout(10000);
+export async function fetchProfileAssets(
+  apiAssets: Promise<Asset[]> = Promise.resolve([]),
+): Promise<{ assets: Asset[]; incomplete: boolean }> {
+  const signal = AbortSignal.timeout(20000);
   const profile = await readPage(studio + '/', signal);
   const links = new Map<string, string | undefined>();
   for (const tile of profile.matchAll(
@@ -70,21 +82,38 @@ export async function fetchProfileAssets(): Promise<Asset[]> {
     )?.[1];
     links.set(url, cover ?? links.get(url));
   }
-  if (!links.size && !profile.includes('user_game_grid'))
+  if (
+    !links.size &&
+    !profile.includes('user_game_grid') &&
+    !profile.includes('no_games')
+  )
     throw new Error('Missing itch.io grid');
+  // API results are used only for URLs verified on this public profile.
+  // If the API is stale, a newly listed URL still gets its own page fetched.
+  const api = new Map((await apiAssets).map((asset) => [asset.url, asset]));
+  let incomplete = false;
   const assets: Asset[] = [];
   const entries = [...links];
-  for (let i = 0; i < entries.length; i += 4) {
-    const batch = await Promise.all(
-      entries
-        .slice(i, i + 4)
-        .map(async ([url, cover]) =>
-          readAsset(await readPage(url, signal), url, cover),
-        ),
+  for (let i = 0; i < entries.length; i += 6) {
+    const batch = await Promise.allSettled(
+      entries.slice(i, i + 6).map(async ([url, cover]) => {
+        const asset = api.get(url);
+        if (asset) return { ...asset, cover_url: cover ?? asset.cover_url };
+        return readAsset(await readPage(url, signal), url, cover);
+      }),
     );
-    for (const asset of batch) if (asset) assets.push(asset);
+    for (const result of batch) {
+      if (result.status === 'rejected') {
+        incomplete = true;
+      } else if (result.value) {
+        assets.push(result.value);
+      }
+    }
   }
-  return assets.sort((a, b) =>
-    (b.published_at ?? '').localeCompare(a.published_at ?? ''),
-  );
+  return {
+    assets: assets.sort((a, b) =>
+      (b.published_at ?? '').localeCompare(a.published_at ?? ''),
+    ),
+    incomplete,
+  };
 }
