@@ -33,6 +33,13 @@
 - The new companion in `assets/mill.png` is Mill, an original rabbit apothecary created for Gilgame Survivors with the built-in image generation tool. Twelve poses were packed in Godot into four frames per row, five facing rows and 64 × 72 pixel cells. The left-facing row is mirrored and the first row reuses the side poses. The Gilgame, Fin, Sora and monster atlases are unchanged.
 - `star_path.gd` draws the three constellation paths and their markers. `combat_effects.gd` builds a shared 256 × 96 pixel texture in memory for poison, bubbles and dust, and draws the charge warnings and impact effects. The skull marker reuses the existing passive icon at index 9 in `assets/icons.png`. Enemy afterimages use the project's own monster frames.
 - The impact cue uses the game's GDScript synthesizer. The UI glyph subset was refreshed from Noto Sans CJK JP under the existing font license. No new music, external paid API or artwork from other games was used.
+
+## v0.7.1
+
+- `assets/morning.webp` is an original title illustration created with the built-in image generation tool using this project's Gilgame sprite sheet as a reference. `assets/vistas.webp` contains three original panoramas generated in the same style for the meadow, snowy valley and ruins. Both were sized and packed offline in Godot. The character and enemy sprite sheets are unchanged.
+- The title letters, hammer and book are original pixel designs in `tools/bake_mark.gd`. Rebuild `assets/wordmark.png` and `assets/menu_icons.png` with `godot --headless --script res://tools/bake_mark.gd`. Run `godot --headless --script res://tools/bake_items.gd` for the eight original sprites in `assets/loot.png`. The interface uses small cached nine-patch textures built in `ui_skin.gd`.
+- The rounded Japanese face in `assets/rounded.ttf` is a subset of [Zen Maru Gothic Bold](https://github.com/google/fonts/tree/main/ofl/zenmarugothic), copyright 2021 The Zen Maru Gothic Project Authors, SIL Open Font License 1.1. Smaller labels use the existing Noto Sans CJK JP subset. Both licenses are included in `assets/FONT-LICENSE.txt` and the Web notice. With Debian fonts-noto-cjk and FontTools installed, pass the original font file to `python3 tools/subset_font.py /path/to/ZenMaruGothic-Bold.ttf` to refresh both subsets after Japanese text changes. Neither font is fetched at runtime.
+- No new external paid API, third-party game artwork or music was used.
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
@@ -360,3 +367,100 @@ License: GPL-3+
  .
  On Debian systems, the complete text of the GNU General
  Public License version 3 can be found in "/usr/share/common-licenses/GPL-3".
+
+
+Zen Maru Gothic Bold (subset)
+
+Copyright 2021 The Zen Maru Gothic Project Authors (https://github.com/googlefonts/zen-marugothic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
