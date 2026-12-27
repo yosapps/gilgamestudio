@@ -5,9 +5,9 @@ export const SURVIVORS_SLUG = 'gilgame-survivors';
 // Keep the old directory so Godot's browser-local save namespace stays stable.
 export const SURVIVORS_LEGACY_PLAY_URL =
   '/web-games/gilgame-survivors/v0.1.0/index.html';
-export const SURVIVORS_PLAY_URL = SURVIVORS_LEGACY_PLAY_URL + '?v=0.7.1';
+export const SURVIVORS_PLAY_URL = SURVIVORS_LEGACY_PLAY_URL + '?v=0.7.1-r2';
 const date = '2026-12-25T14:00:00Z';
-const updated = '2026-12-27T03:28:00Z';
+const updated = '2026-12-27T10:04:00Z';
 const cover = '/art/gilgame-survivors/cover.png';
 
 export function studioWebGame(locale: Locale): Game {
