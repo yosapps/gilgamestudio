@@ -27,6 +27,12 @@
 
 - `assets/fin.png` and `assets/sora.png`: new original pixel art, generated with the built-in image tool from the studio-approved FIN/SORA reference sheets in `yukiohori/gilgame-game-assets` (PR #21) and this project's existing Gilgame atlas as style reference. FIN is mint-jade with lavender wings and leaf tail; SORA is navy with sky-blue curl and feathered wings. Twelve source poses per character, packed into five facing rows (left mirrored, row 0 reuses the side row), four frames per row, 64×72 cells, 72-color palette and crisp transparency. `tools/pack_friend_sprites.py` performs the runtime packing. No unrelated game art or paid external API used.
 - UI is rendered with existing GDScript controls and Noto Sans CJK JP; updated the existing font subset, license unchanged.
+
+## v0.7.0
+
+- The new companion in `assets/mill.png` is Mill, an original rabbit apothecary created for Gilgame Survivors with the built-in image generation tool. Twelve poses were packed in Godot into four frames per row, five facing rows and 64 × 72 pixel cells. The left-facing row is mirrored and the first row reuses the side poses. The Gilgame, Fin, Sora and monster atlases are unchanged.
+- `star_path.gd` draws the three constellation paths and their markers. `combat_effects.gd` builds a shared 256 × 96 pixel texture in memory for poison, bubbles and dust, and draws the charge warnings and impact effects. The skull marker reuses the existing passive icon at index 9 in `assets/icons.png`. Enemy afterimages use the project's own monster frames.
+- The impact cue uses the game's GDScript synthesizer. The UI glyph subset was refreshed from Noto Sans CJK JP under the existing font license. No new music, external paid API or artwork from other games was used.
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: noto-cjk
 Upstream-Contact: https://github.com/notofonts/noto-cjk/issues
