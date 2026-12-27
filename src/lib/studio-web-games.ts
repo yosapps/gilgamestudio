@@ -93,16 +93,52 @@ export function satoyamaWebGame(locale: Locale): Game {
   };
 }
 
+export const HORROR_SLUG = 'gilgame-horror-novels';
+export const HORROR_PLAY_URL = '/web-games/gilgame-horror-novels/v0.1.0/index.html?v=0.1.0';
+const HORROR_ART = '/art/gilgame-horror-novels/';
+
+export function horrorWebGame(locale: Locale): Game {
+  const en = locale === 'en';
+  return {
+    id: '537d368a-1b41-4f52-9e51-b1d25412b33b',
+    slug: HORROR_SLUG,
+    title: en ? 'Yoiyami Kaidan' : '宵闇怪談',
+    description: en
+      ? 'Three original Japanese horror stories. Choose your own path through a rain-soaked public telephone, an uncanny apartment and a forgotten mountain village. Twelve endings await. Play free in your browser.'
+      : '雨の夜に鳴る公衆電話、無人の団地、地図から消えた山村。三つのオリジナル怪談を読み進め、選択肢によって異なる結末へ。ブラウザで無料プレイ！',
+    body: en
+      ? 'A branching Japanese-language horror novel collection with three tales: Rainy Night Public Telephone, Room 404, and The Mask-Hiding Village. Each story has four decisions and four possible endings, for 48 routes and 12 endings in total. A reading takes approximately 15 minutes.\n\nRead at your own pace with automatic bookmarks, return to earlier choices, view your ending collection, and adjust text speed, text size, sound and motion. Keyboard, mouse and touch controls are supported. Browser-local data is saved on the same device and site. The stories include bereavement, accidents and sudden sound effects. The game text is in Japanese. Free single-player browser game; WebGL 2 required.'
+      : '収録作品は「雨夜の公衆電話」「四〇四号室」「面隠しの村」の3作。それぞれ4回の選択肢と4種類の結末があり、全48経路・12結末を楽しめる日本語の分岐型ホラーノベルです。1周の目安は約15分。\n\n途中の自動保存、前の文章・分岐への巻き戻し、読了記録、音量・文字速度・文字の大きさ・画面の動きの設定に対応。クリック・タップ・Space・Enter・矢印キーで読み進められます。PCとスマートフォンのブラウザに対応しています。セーブは同じ端末・ブラウザに保存します。事故や死別の描写、突然の効果音があります。WebGL 2対応ブラウザでお楽しみください。',
+    cover_url: HORROR_ART + 'shelf.jpg',
+    genre: en ? 'Branching horror novel' : '分岐型ホラーノベル',
+    source_genre: '分岐型ホラーノベル',
+    content_locale: locale,
+    development_status: 'プロトタイプ',
+    status: 'published',
+    sort_order: -3,
+    release_date: null,
+    tags: en ? ['Browser game', 'Horror', 'Visual novel'] : ['ブラウザゲーム', 'ホラー', 'ノベルゲーム'],
+    technologies: ['Godot 4.8', 'GDScript', 'WebGL 2'],
+    screenshots: ['shelf', 'reader', 'resume', 'mobile', 'mobile-reader'].map(name => HORROR_ART + name + '.jpg'),
+    trailer_url: '',
+    primary_action: 'demo',
+    primary_url: HORROR_PLAY_URL,
+    external_links: [],
+    created_at: '2026-12-27T23:34:00Z',
+    updated_at: '2026-12-27T23:34:00Z',
+  };
+}
+
 // All shipped browser games remain visible without a Supabase migration.
 // Published CMS records of matching slugs take precedence independently.
 export function withStudioWebGames(games: Game[], locale: Locale): Game[] {
   const slugs = new Set(games.map((game) => game.slug));
-  const additions = [studioWebGame(locale), satoyamaWebGame(locale)].filter(
+  const additions = [studioWebGame(locale), satoyamaWebGame(locale), horrorWebGame(locale)].filter(
     (game) => !slugs.has(game.slug),
   );
   return [...additions, ...games];
 }
 
 export function isStudioWebArt(url: string): boolean {
-  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART);
+  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART) || url.startsWith(HORROR_ART);
 }

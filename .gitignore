@@ -12,3 +12,9 @@ tmp/
 /public/web-games/gilgame-survivors/v*/index.js
 /public/web-games/gilgame-survivors/v*/index.wasm
 /public/web-games/gilgame-survivors/v*/index.audio*.js
+
+# Horror novel pack and shared Godot runtime are verified and assembled at build.
+/public/web-games/gilgame-horror-novels/v*/index.js
+/public/web-games/gilgame-horror-novels/v*/index.wasm
+/public/web-games/gilgame-horror-novels/v*/index.audio*.js
+/public/web-games/gilgame-horror-novels/v*/index-v*.pck
