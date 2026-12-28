@@ -144,18 +144,18 @@ check(await existingValid(), 'Runtime verification failed');
 // Assemble the verified novel release, reusing the identical Godot 4.8 runtime.
 // Parts are committed outside public/; only the complete checked PCK is served.
 const horrorTarget = path.join(project, 'public/web-games/gilgame-horror-novels/v0.1.0');
-const horrorParts = path.join(project, 'scripts/game-packs/gilgame-horror-novels/v0.1.0');
-const horrorName = 'index-v0.1.0.pck';
+const horrorParts = path.join(project, 'scripts/game-packs/gilgame-horror-novels/v0.2.0');
+const horrorName = 'index-v0.2.0.pck';
 const horrorPack = Buffer.concat(await Promise.all(
-  Array.from({length: 10}, (_, i) => fs.readFile(path.join(horrorParts, 'pack.part-' + String(i).padStart(2, '0'))))
+  Array.from({length: 14}, (_, i) => fs.readFile(path.join(horrorParts, 'pack.part-' + String(i).padStart(2, '0'))))
 ));
-check(horrorPack.length === 13615472 && sha(horrorPack) === '4b78579363a9f2942fd2dcfa20160142cd3e28f9f7b8e271747f1355cb8652c2', 'Horror novel pack checksum differs');
+check(horrorPack.length === 20769708 && sha(horrorPack) === 'f1e4c7ef0f1cf990649c618ddc36e0e2c171547f25231c7c22dd50b54d867f82', 'Horror novel pack checksum differs');
 const horrorHtml = await fs.readFile(path.join(horrorTarget, 'index.html'), 'utf8');
-check(horrorHtml.includes('"index-v0.1.0.pck":13615472') && horrorHtml.includes('mainPack:"index-v0.1.0.pck"'), 'Horror novel shell/pack mismatch');
+check(horrorHtml.includes('"index-v0.2.0.pck":20769708') && horrorHtml.includes('mainPack:"index-v0.2.0.pck"'), 'Horror novel shell/pack mismatch');
 await fs.writeFile(path.join(horrorTarget, horrorName), horrorPack);
 for (const [name, digest] of Object.entries(entries)) {
   const runtime = await fs.readFile(path.join(target, localName(name)));
   check(sha(runtime) === digest, 'Horror novel runtime checksum differs');
   await fs.writeFile(path.join(horrorTarget, localName(name)), runtime);
 }
-console.log('[Godot] verified horror novel v0.1.0 pack and runtime');
+console.log('[Godot] verified horror novel v0.2.0 pack and runtime');
