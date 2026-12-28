@@ -5,6 +5,7 @@ import {
   horrorWebGame,
   HORROR_SLUG,
   HORROR_PLAY_URL,
+  HORROR_LEGACY_PLAY_URL,
   withStudioWebGames,
   isStudioWebArt,
   SURVIVORS_PLAY_URL,
@@ -68,4 +69,11 @@ it('every studio cover and screenshot is available as a static optimized-size fi
     }
   }
   expect(isStudioWebArt('https://example.org/art/satoyama-village/day.jpg')).toBe(false);
+});
+
+it('keeps the old horror URL compatible and advertises all six nights', () => {
+  const game = horrorWebGame('ja');
+  expect(primaryAction({...game, primary_url: HORROR_LEGACY_PLAY_URL})?.url).toBe(HORROR_PLAY_URL);
+  expect(game.body).toContain('全96経路・24結末');
+  expect(game.body).toContain('零時の水族館');
 });

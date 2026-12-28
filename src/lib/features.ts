@@ -1,4 +1,4 @@
-import { SURVIVORS_LEGACY_PLAY_URL, SURVIVORS_PLAY_URL, SURVIVORS_SLUG, SATOYAMA_SLUG, SATOYAMA_PLAY_URL, HORROR_SLUG, HORROR_PLAY_URL } from './studio-web-games';
+import { SURVIVORS_LEGACY_PLAY_URL, SURVIVORS_PLAY_URL, SURVIVORS_SLUG, SATOYAMA_SLUG, SATOYAMA_PLAY_URL, HORROR_SLUG, HORROR_PLAY_URL, HORROR_LEGACY_PLAY_URL } from './studio-web-games';
 import type { Game, Post, PostTranslation, GameTranslation } from './types';
 import type { Locale } from './locale';
 export function localePath(value: string, locale: Locale): string {
@@ -65,7 +65,7 @@ export function primaryAction(game: Game) {
   if (game.slug === SATOYAMA_SLUG && chosen === SATOYAMA_PLAY_URL) {
     return { label: 'ブラウザで遊ぶ', url: SATOYAMA_PLAY_URL };
   }
-  if (game.slug === HORROR_SLUG && chosen === HORROR_PLAY_URL) {
+  if (game.slug === HORROR_SLUG && (chosen === HORROR_PLAY_URL || chosen === HORROR_LEGACY_PLAY_URL)) {
     return { label: 'ブラウザで遊ぶ', url: HORROR_PLAY_URL };
   }
   const steam = (() => {
