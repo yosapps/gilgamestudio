@@ -24,7 +24,7 @@ export default async function Games({
       (!q.status || g.development_status === q.status),
   );
   return (
-    <div className="page-wrap">
+    <div className="page-wrap game-catalog">
       <div className="page-intro">
         <p className="eyebrow">THE WORLDS WE CREATE</p>
         <h1>
@@ -63,8 +63,8 @@ export default async function Games({
         <span className="muted">{games.length} PROJECTS</span>
       </form>
       <div className="games-grid">
-        {games.map((g, i) => (
-          <GameCard key={g.id} game={g} index={i} />
+        {games.map((g) => (
+          <GameCard key={g.id} game={g} />
         ))}
       </div>
       {!all.length ? (

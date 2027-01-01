@@ -3,17 +3,17 @@ import { getTranslator } from '@/lib/locale-server';
 import Link from '@/components/localized-link';
 import {
   ArrowRight,
-  ArrowDown,
-  Code2,
-  Gem,
-  Heart,
+  BookOpen,
+  ChevronDown,
+  ChevronRight,
+  Gamepad2,
   Sparkles,
 } from 'lucide-react';
 import Image from 'next/image';
 import { messages } from '@/lib/i18n';
 import { ComingSoon } from '@/components/coming-soon';
 import { getGames, getPosts, getSettings, siteUrl } from '@/lib/data';
-import { SectionTitle, ContactCTA } from '@/components/shell';
+import { ContactCTA } from '@/components/shell';
 import { HeroArt } from '@/components/hero-art';
 import { GameCard, PostCard } from '@/components/cards';
 import { Reveal } from '@/components/reveal';
@@ -29,10 +29,17 @@ export default async function Home() {
   return (
     <>
       <section className="hero">
-        <div className="hero-grid" />
+        <HeroArt />
         <div className="hero-copy">
-          <p className="eyebrow">
-            <Gem size={15} /> A LITTLE STUDIO, A WORLD OF WONDER
+          <p className="hero-label">
+            <Image
+              src="/art/gem.svg"
+              width={20}
+              height={23}
+              loading="eager"
+              alt=""
+            />
+            INDIE GAME STUDIO
           </p>
           <h1>
             {t(messages.hero.headline)}
@@ -44,105 +51,57 @@ export default async function Home() {
             <br />
             {t('ギルガメと一緒に、心はずむ世界をつくっています。')}
           </p>
-          <div className="hero-actions">
+          <div className="hero-links">
             <Link className="button button-primary" href="/games">
-              {t('ゲームを探索する')}
-              <ArrowUpRightIcon />
+              <Gamepad2 aria-hidden="true" />
+              {t(messages.hero.games)}
+              <ChevronRight size={17} aria-hidden="true" />
             </Link>
-            <Link className="button button-ghost" href="/blog">
-              {t('開発の舞台裏へ')}
-              <ArrowRight size={17} />
+            <Link className="button" href="/blog">
+              <BookOpen aria-hidden="true" />
+              {t(messages.hero.journal)}
+              <ChevronRight size={17} aria-hidden="true" />
             </Link>
           </div>
         </div>
-        <HeroArt />
-        <div className="hero-bottom">
-          <span>SMALL STEPS. BIG CURIOSITY.</span>
-          <a href="#selected">
-            SCROLL TO EXPLORE <ArrowDown size={14} />
-          </a>
-          <span>MADE WITH A LITTLE MAGIC</span>
-        </div>
+        <svg
+          className="hero-wave"
+          viewBox="0 0 1440 50"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path
+            fill="white"
+            d="M0 22Q120 -4 300 22T610 24C840 -10 910 58 1130 27Q1330 -2 1440 22V50H0Z"
+          />
+        </svg>
+        <a className="hero-down" href="#selected" aria-label={t('ゲーム作品')}>
+          <ChevronDown strokeWidth={3} aria-hidden="true" />
+        </a>
       </section>
-      <div className="ticker">
-        <span>A LITTLE CURIOSITY</span>
-        <i>✦</i>
-        <span>A SPARK OF JOY</span>
-        <i>✦</i>
-        <span>YOUR NEXT ADVENTURE</span>
-        <i>✦</i>
-      </div>
-      <section className="section" id="selected">
+      <section className="home-section" id="selected">
         <SectionTitle
-          index="01"
-          label="OUR LITTLE ADVENTURES"
-          title={t('ワクワクを、遊べる形に。')}
+          icon="pad"
+          title="Games"
+          label={t('ゲーム作品')}
           href="/games"
           linkText={t('すべてのゲーム')}
         />
         {!games.length ? (
           <ComingSoon />
         ) : (
-          <div className="featured-games">
-            {games.slice(0, 2).map((g, i) => (
-              <Reveal key={g.id}>
-                <GameCard game={g} index={i} />
-              </Reveal>
+          <div className="games-grid">
+            {games.slice(0, 3).map((g) => (
+              <GameCard key={g.id} game={g} />
             ))}
           </div>
         )}
       </section>
-      <section className="character-section" aria-labelledby="meet-gilgame">
-        <div className="character-portrait">
-          <span className="character-orbit" />
-          {/* 画像を真ん中に配置するためのコメント */}
-          <Image
-            src="/gilgame-sit.png"
-            alt={t('水色のからだ、金色の甲羅、青いクリスタルが目印のギルガメ')}
-            width={500}
-            height={500}
-            sizes="(max-width:760px) 85vw, 45vw"
-            className="character-image"
-          />
-        </div>
-        <div className="character-story">
-          <p className="eyebrow">
-            <Sparkles size={16} /> MEET YOUR LITTLE COMPANION
-          </p>
-          <h2 id="meet-gilgame">
-            {t('こんにちは、')}
-            <br />
-            {t('ギルガメです。')}
-          </h2>
-          <p>
-            {t('きらりと光るクリスタルと、')}
-            <br />
-            {t('笑顔が目印の、小さな相棒。')}
-          </p>
-          <p>
-            {t('新しい世界への一歩は、いつだってドキドキ。')}
-            <br />
-            {t('その先にある発見を、一緒に楽しもう。')}
-          </p>
-          <div className="character-traits">
-            <span>
-              <Gem size={16} /> {t('きらめく好奇心')}
-            </span>
-            <span>
-              <Heart size={16} /> {t('笑顔になる冒険')}
-            </span>
-          </div>
-          <Link href="/about" className="text-link">
-            {t('ギルガメとスタジオを知る')}
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-      </section>
-      <section className="section journal-section">
+      <section className="home-section journal-section">
         <SectionTitle
-          index="02"
-          label="DEVELOPMENT JOURNAL"
-          title={t('冒険の、その舞台裏。')}
+          icon="book"
+          title="Journal"
+          label={t('開発日誌')}
           href="/blog"
           linkText={t('すべての記事')}
         />
@@ -156,35 +115,30 @@ export default async function Home() {
           ))
         )}
       </section>
-      <section className="section about-preview">
-        <div>
+      <section className="character-section" aria-labelledby="meet-gilgame">
+        <div className="character-portrait">
+          <span className="character-orbit" />
+          <Image
+            src="/gilgame-sit.png"
+            alt={t('水色のからだ、金色の甲羅、青いクリスタルが目印のギルガメ')}
+            width={420}
+            height={420}
+            sizes="(max-width:760px) 75vw, 420px"
+            className="character-image"
+          />
+        </div>
+        <div className="character-story">
           <p className="eyebrow">
-            <span>03</span> THE HEART OF THE STUDIO
+            <Sparkles size={16} /> ABOUT THE STUDIO
           </p>
-          <h2>
-            {t('小さくつくって、')}
-            <br />
-            {t('大きくときめく。')}
+          <h2 id="meet-gilgame" className="character-hello">
+            {t('こんにちは、ギルガメです。')}
           </h2>
+          <p>{t(s.profile)}</p>
           <Link href="/about" className="text-link">
-            {t('開発者について')}
+            {t('ギルガメとスタジオを知る')}
             <ArrowRight size={18} />
           </Link>
-        </div>
-        <div>
-          <p className="about-text">{t(s.profile)}</p>
-          <div className="tool-list">
-            <span>
-              <Code2 /> {t('まずは、つくって試してみる')}
-            </span>
-            <span>
-              <Gem /> {t('小さな発見を、大切にする')}
-            </span>
-            <span>
-              <Heart /> {t('また会いたくなる世界をつくる')}
-            </span>
-          </div>
-          <p className="muted">Unreal Engine · Godot · Blender · TypeScript</p>
         </div>
       </section>
       <div className="gilgame-hunt-strip">
@@ -208,17 +162,35 @@ export default async function Home() {
     </>
   );
 }
-function ArrowUpRightIcon() {
+function SectionTitle({
+  icon,
+  title,
+  label,
+  href,
+  linkText,
+}: {
+  icon: 'pad' | 'book';
+  title: string;
+  label: string;
+  href: string;
+  linkText: string;
+}) {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M5 19 19 5M5 5h14v14" />
-    </svg>
+    <div className="section-heading">
+      <h2>
+        <Image
+          src={`/art/${icon}.svg`}
+          width={44}
+          height={icon === 'pad' ? 30 : 34}
+          alt=""
+        />
+        {title}
+        <small>{label}</small>
+      </h2>
+      <Link className="text-link" href={href}>
+        {linkText}
+        <ArrowRight size={18} aria-hidden="true" />
+      </Link>
+    </div>
   );
 }

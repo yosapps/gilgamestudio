@@ -84,3 +84,42 @@ test('不存在URLは404、ブランドのSEOとアイコンを配信', async ({
   expect(icon.status()).toBe(200);
   expect(await icon.text()).toContain('Gilgame studio crystal');
 });
+
+test('トップの作品から詳細とブラウザ版を選べる', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('.hero-down').click();
+  await expect(page).toHaveURL(/#selected$/);
+  const cards = page.locator('#selected .game-tile');
+  await expect(cards).toHaveCount(3);
+  for (const card of await cards.all()) {
+    const detail = card.locator('.game-card');
+    await expect(detail).toHaveAttribute('href', /^\/games\//);
+    const play = card.locator('.game-play');
+    if (await play.count()) {
+      await expect(play).toHaveAttribute('target', '_blank');
+      await expect(play).toHaveAttribute('rel', /noopener/);
+      await expect(play).toHaveAttribute(
+        'href',
+        /^(\/web-games\/|https:\/\/satoyama-village-preview\.vercel\.app\/)/,
+      );
+    }
+  }
+  const first = cards.first().locator('.game-card');
+  const title = await first.locator('h3').innerText();
+  await first.click();
+  await expect(page.locator('h1')).toHaveText(title);
+  await expect(
+    page.locator('.site-header nav [aria-current="location"]'),
+  ).toHaveText('Games');
+});
+
+test('日本語と英語のボタンが小さな画面でも収まる', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const path of ['/', '/en']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    for (const link of await page.locator('.hero-links a').all()) {
+      await expect(link).toBeInViewport({ ratio: 1 });
+    }
+  }
+});

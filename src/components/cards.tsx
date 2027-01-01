@@ -2,45 +2,54 @@ import { isStudioWebArt } from '@/lib/studio-web-games';
 import { getTranslator } from '@/lib/locale-server';
 import Image from 'next/image';
 import Link from '@/components/localized-link';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, Play } from 'lucide-react';
+import { primaryAction } from '@/lib/features';
 import type { Game, Post } from '@/lib/types';
-export async function GameCard({
-  game,
-  index = 0,
-}: {
-  game: Game;
-  index?: number;
-}) {
+export async function GameCard({ game }: { game: Game }) {
   const t = await getTranslator();
+  const art = game.card_art || game.cover_url;
+  const action = primaryAction(game);
+
   return (
-    <Link href={`/games/${game.slug}`} className="game-card">
-      <div className="game-image">
-        {game.cover_url && (
-          <Image
-            src={game.cover_url}
-            unoptimized={isStudioWebArt(game.cover_url)}
-            alt={`${game.title} ${t('コンセプトアート')}`}
-            fill
-            sizes="(max-width: 760px) 100vw, 65vw"
-          />
-        )}
-        <span className="image-number">0{index + 1} / SELECTED WORK</span>
-        <span className="status">
-          <i />
-          {t(game.development_status)}
-        </span>
-        <span className="game-arrow">
-          <ArrowUpRight />
-        </span>
-      </div>
-      <div className="game-info">
-        <div>
-          <p className="eyebrow">{game.genre}</p>
-          <h3>{game.title}</h3>
+    <article className="game-tile">
+      <Link href={`/games/${game.slug}`} className="game-card">
+        <div className="game-image">
+          {art && (
+            <Image
+              src={art}
+              unoptimized={isStudioWebArt(art)}
+              alt=""
+              fill
+              sizes="(max-width: 700px) 90vw, (max-width: 1000px) 43vw, 30vw"
+            />
+          )}
         </div>
-        <p>{game.description}</p>
-      </div>
-    </Link>
+        <div className="game-info">
+          <p className="game-meta">
+            {game.genre}
+            <span>{t(game.development_status)}</span>
+          </p>
+          <h3>
+            {game.title}
+            <ArrowRight size={21} aria-hidden="true" />
+          </h3>
+          <p>{game.card_summary || game.description}</p>
+        </div>
+      </Link>
+      {action?.label === 'ブラウザで遊ぶ' && (
+        <a
+          href={action.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="game-play"
+          aria-label={`${game.title} — ${t(action.label)} (${t('新しいタブで開きます')})`}
+        >
+          <Play size={15} fill="currentColor" aria-hidden="true" />
+          {t(action.label)}
+          <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      )}
+    </article>
   );
 }
 export function PostCard({ post, index = 0 }: { post: Post; index?: number }) {

@@ -28,6 +28,8 @@ export type Post = {
   updated_at: string;
 };
 export type Game = {
+  card_art?: string;
+  card_summary?: string;
   source_revision?: number;
   primary_action?: 'auto' | 'wishlist' | 'demo' | 'buy' | 'none';
   primary_url?: string;

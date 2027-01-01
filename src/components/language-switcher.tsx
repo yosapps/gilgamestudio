@@ -1,5 +1,6 @@
 'use client';
 import { useHydrated } from './use-hydrated';
+import { Globe } from 'lucide-react';
 import { useState } from 'react';
 import { localePath } from '@/lib/features';
 import { localeCookie, type Locale } from '@/lib/locale';
@@ -35,15 +36,18 @@ export function LanguageSwitcher() {
         aria-label="Language / 言語"
         aria-busy={pending}
       >
+        <Globe size={17} aria-hidden="true" />
         <button
           type="button"
+          aria-label="日本語"
           lang="ja"
           aria-pressed={locale === 'ja'}
           disabled={pending || !hydrated}
           onClick={() => select('ja')}
         >
-          日本語
+          JP
         </button>
+        <span aria-hidden="true">/</span>
         <button
           type="button"
           lang="en"

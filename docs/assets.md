@@ -4,9 +4,13 @@
 
 - `public/art/void.png`: ECHOES OF THE VOID。Prompt: “Premium 16:9 atmospheric 3D indie game art; abandoned brutalist observatory on alien moon, immense violet eclipse, tiny lone traveler, cyan luminous mist, dark navy shadows, weathered concrete and moon rock, monumental scale, no text/logos/watermarks.”
 - `public/art/afterglow.png`: AFTERGLOW。Prompt: “Premium 16:9 atmospheric 3D indie exploration game art; ruined orbital botanical greenhouse, warm amber sunbeams, tiny lone exploring robot, lush teal foliage, broken curved structural ribs, weathered white metal and shattered glass, tranquil discovery, no text/logos/watermarks.”
-- `public/art/orbit.svg`: ヒーロー用の幾何学的な静止フォールバック。3DはReact Three Fiberで実装。
+- `public/art/orbit.svg`: 以前のメインビジュアルで使っていた静止画です。
 
-英数字はSpace Grotesk、日本語はNoto Sans JP。`@fontsource-variable`からローカル配信し、閲覧時にGoogle Fontsへの通信は行いません。ライセンスは各npmパッケージ内のOFLを参照。
+## 公式サイトのイラストとフォント
+
+`public/art/gilgame-world.webp` は提供された `public/gilgame.png` を参照して生成したメインビジュアルです。3作品の紹介イラストも画像生成を使い、`public/art/<作品スラッグ>/key-art.webp` に保存しています。実際のゲーム画面は各詳細ページで確認できます。[ブランドガイド](gilgame-brand.md)に画面例を掲載しています。
+
+英数字はNunitoとSpace Grotesk、日本語はM PLUS Rounded 1cです。`@fontsource-variable` と `@fontsource` からローカル配信し、閲覧時にGoogle Fontsへの通信は行いません。ライセンスは各npmパッケージ内のOFLを参照。
 
 ## GILGAME RUNのアニメーション素材
 
