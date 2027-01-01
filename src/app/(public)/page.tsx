@@ -91,7 +91,7 @@ export default async function Home() {
           <ComingSoon />
         ) : (
           <div className="games-grid">
-            {games.slice(0, 3).map((g) => (
+            {games.slice(0, 5).map((g) => (
               <GameCard key={g.id} game={g} />
             ))}
           </div>

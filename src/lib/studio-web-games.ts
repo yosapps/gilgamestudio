@@ -142,16 +142,93 @@ export function horrorWebGame(locale: Locale): Game {
   };
 }
 
+// Public demos use a stable directory so subsequent releases preserve Godot saves.
+export const YGGDRASIL_SLUG = 'yggdrasil-online';
+export const YGGDRASIL_PLAY_URL = '/web-games/yggdrasil-online/v0.1.0/index.html?v=2026-12-22';
+const YGGDRASIL_ART = '/art/yggdrasil-online/';
+
+export function yggdrasilWebGame(locale: Locale): Game {
+  const en = locale === 'en';
+  return {
+    id: '49bd3415-316f-4c12-9721-10e113076949',
+    slug: YGGDRASIL_SLUG,
+    title: en ? 'Yggdrasil Online' : 'ユグドラシルオンライン',
+    description: en
+      ? 'The World Tree is withering. Choose from five peoples and set out on a nostalgic pixel-art adventure. Explore fourteen connected fields, battle monsters and discover buried treasure. Free offline browser prototype.'
+      : '世界樹が枯れ始めた世界で、5つの種族から冒険者を選び、旅に出よう。14のフィールドを巡り、モンスターとの戦い、発掘、装備づくりを楽しむドット絵RPG。オフライン体験版を無料公開！',
+    body: en
+      ? 'Choose a human, elf, orc, robot or fairy. Explore fields connected by portals, develop your character, collect equipment and materials, and discover hidden items with a drill. This is the single-player Japanese-language development prototype; online multiplayer is not publicly available. Select Offline at the title screen. Progress is stored locally in your browser. A keyboard and mouse are recommended. WebGL 2 required.'
+      : 'ヒューマン、エルフ、オーク、ロボット、フェアリーから種族を選択。ワープでつながるフィールドを探索し、戦闘、スキル、装備収集、鍛冶、ドリル発掘を楽しめます。現在はシングルプレイの開発中体験版です。マルチプレイ用の公開サーバーは未稼働です。タイトル画面で「オフライン」を選択してください。スマホ専用操作は未搭載です。初回読み込みは約60MBです。セーブは同じ端末・ブラウザ内に保存されます。PCのキーボードとマウスを推奨。WebGL 2対応ブラウザが必要です。',
+    card_art: YGGDRASIL_ART + 'key-art.webp',
+    card_summary: en ? 'Explore the world of the withering World Tree.' : '枯れ始めた世界樹を救うため、仲間と冒険の世界へ。',
+    cover_url: YGGDRASIL_ART + 'cover.jpg',
+    genre: en ? 'Fantasy adventure RPG' : 'ファンタジーRPG',
+    source_genre: 'ファンタジーRPG',
+    content_locale: locale,
+    development_status: 'プロトタイプ',
+    status: 'published',
+    sort_order: -4,
+    release_date: null,
+    tags: en ? ['Browser game', 'RPG', 'Pixel art'] : ['ブラウザゲーム', 'RPG', 'ドット絵'],
+    technologies: ['Godot 4.8', 'GDScript', 'WebGL 2'],
+    screenshots: ['cover','combat','character-select','npc-dialogue','title'].map(name => YGGDRASIL_ART + name + '.jpg'),
+    trailer_url: '',
+    primary_action: 'demo',
+    primary_url: YGGDRASIL_PLAY_URL,
+    external_links: [],
+    created_at: '2027-01-01T07:52:00Z',
+    updated_at: '2027-01-01T07:52:00Z',
+  };
+}
+
+export const AZURE_SLUG = 'azure-thunder-oath';
+export const AZURE_PLAY_URL = '/web-games/azure-thunder-oath/v0.1.0/index.html?v=chapter-6';
+const AZURE_ART = '/art/azure-thunder-oath/';
+
+export function azureWebGame(locale: Locale): Game {
+  const en = locale === 'en';
+  return {
+    id: '9ba9376b-e06c-44c3-b887-0fcdd3237cd0',
+    slug: AZURE_SLUG,
+    title: en ? 'Oath of Azure Thunder: Summons of the Seven Seals' : '蒼雷の誓い ―七環の召喚獣―',
+    description: en
+      ? 'Garoad dreams of becoming a hero. When an ancient seal breaks, an encounter with a lightning summon changes his destiny. Play the first six chapters of an original fantasy RPG in your browser.'
+      : '英雄を夢見るガロード。古の封印が破られ、雷の召喚獣との出会いが運命を変える。オリジナル小説をもとにしたファンタジーRPG、第1〜6章の体験版。',
+    body: en
+      ? 'Follow Garoad and his companions through the first six chapters of an original fantasy adventure. Explore villages and regions, meet new allies, collect equipment and fight in party battles alongside summon beasts. This is a free Japanese-language development demo, not the full story. Progress is stored locally in your browser. PC keyboard and mouse recommended. First load downloads about 126 MB; Wi-Fi recommended. WebGL 2 required.'
+      : 'かつて世界を守った七人の英雄は、属性の召喚獣となって邪悪な存在を封印していた。封印が破られた時、雷の召喚獣と出会ったガロードは青い雷を宿し、仲間と旅に出る。各地での出会い、探索、装備集め、召喚獣とともに戦うパーティバトルを、第1〜6章まで楽しめる日本語の開発中体験版です。物語全編は未収録。セーブは同じ端末・ブラウザ内に保存されます。PCのキーボード・マウスを推奨。初回読み込みは約126MBのためWi-Fiをおすすめします。スマホ実機は未検証です。WebGL 2対応ブラウザでお楽しみください。',
+    card_art: AZURE_ART + 'key-art.webp',
+    card_summary: en ? 'A hero, seven summons and the mystery of azure lightning.' : '英雄を夢見るガロードと、蒼い雷に導かれる召喚獣の物語。',
+    cover_url: AZURE_ART + 'cover.jpg',
+    genre: en ? 'Story-driven fantasy RPG' : 'ストーリーRPG',
+    source_genre: 'ストーリーRPG',
+    content_locale: locale,
+    development_status: 'プロトタイプ',
+    status: 'published',
+    sort_order: -5,
+    release_date: null,
+    tags: en ? ['Browser game', 'RPG', 'Story'] : ['ブラウザゲーム', 'RPG', '物語'],
+    technologies: ['Godot 4.8', 'GDScript', 'WebGL 2'],
+    screenshots: ['cover','gameplay','field'].map(name => AZURE_ART + name + '.jpg'),
+    trailer_url: '',
+    primary_action: 'demo',
+    primary_url: AZURE_PLAY_URL,
+    external_links: [],
+    created_at: '2027-01-01T07:52:00Z',
+    updated_at: '2027-01-01T07:52:00Z',
+  };
+}
+
 // All shipped browser games remain visible without a Supabase migration.
 // Published CMS records of matching slugs take precedence independently.
 export function withStudioWebGames(games: Game[], locale: Locale): Game[] {
   const slugs = new Set(games.map((game) => game.slug));
-  const additions = [studioWebGame(locale), satoyamaWebGame(locale), horrorWebGame(locale)].filter(
+  const additions = [studioWebGame(locale), satoyamaWebGame(locale), horrorWebGame(locale), yggdrasilWebGame(locale), azureWebGame(locale)].filter(
     (game) => !slugs.has(game.slug),
   );
   return [...additions, ...games];
 }
 
 export function isStudioWebArt(url: string): boolean {
-  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART) || url.startsWith(HORROR_ART);
+  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART) || url.startsWith(HORROR_ART) || url.startsWith(YGGDRASIL_ART) || url.startsWith(AZURE_ART);
 }

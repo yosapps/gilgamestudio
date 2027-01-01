@@ -18,3 +18,13 @@ tmp/
 /public/web-games/gilgame-horror-novels/v*/index.wasm
 /public/web-games/gilgame-horror-novels/v*/index.audio*.js
 /public/web-games/gilgame-horror-novels/v*/index-v*.pck
+
+# New demo packs are assembled from checksum-verified versioned parts at build.
+/public/web-games/yggdrasil-online/v*/index.js
+/public/web-games/yggdrasil-online/v*/index.wasm
+/public/web-games/yggdrasil-online/v*/index.audio*.js
+/public/web-games/yggdrasil-online/v*/index*.pck
+/public/web-games/azure-thunder-oath/v*/index.js
+/public/web-games/azure-thunder-oath/v*/index.wasm
+/public/web-games/azure-thunder-oath/v*/index.audio*.js
+/public/web-games/azure-thunder-oath/v*/index*.pck

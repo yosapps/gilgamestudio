@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { inflateRawSync } from 'node:zlib';
+import { inflateRawSync, gunzipSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 const project = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -159,3 +159,28 @@ for (const [name, digest] of Object.entries(entries)) {
   await fs.writeFile(path.join(horrorTarget, localName(name)), runtime);
 }
 console.log('[Godot] verified horror novel v0.2.0 pack and runtime');
+
+// Reconstruct browser-only demos from versioned pack parts. The per-release
+// manifest pins the size, part count and SHA-256 of the actual playable PCK.
+const demoManifest = JSON.parse(await fs.readFile(path.join(project, 'scripts/game-packs/studio-demos.json'), 'utf8'));
+for (const {slug, version, pack, bytes, sha256, parts} of demoManifest) {
+  check(/^[a-z0-9-]+$/.test(slug) && /^[a-z0-9.-]+$/.test(version) &&
+    /^index(?:-[a-z0-9.-]+)?\.pck$/.test(pack) && Number.isInteger(parts) && parts > 0,
+    'Invalid demo manifest');
+  const demoTarget = path.join(project, 'public/web-games', slug, 'v0.1.0');
+  const source = path.join(project, 'scripts/game-packs', slug, version);
+  const compressed = Buffer.concat(await Promise.all(
+    Array.from({length: parts}, (_, i) => fs.readFile(path.join(source, 'pack.part-' + String(i).padStart(3, '0'))))
+  ));
+  const demoPack = gunzipSync(compressed, {maxOutputLength: bytes});
+  check(demoPack.length === bytes && sha(demoPack) === sha256, slug + ' pack checksum differs');
+  const shell = await fs.readFile(path.join(demoTarget, 'index.html'), 'utf8');
+  check(shell.includes('"' + pack + '":' + bytes), slug + ' shell / pack size mismatch');
+  await fs.writeFile(path.join(demoTarget, pack), demoPack);
+  for (const [name, digest] of Object.entries(entries)) {
+    const runtime = await fs.readFile(path.join(target, localName(name)));
+    check(sha(runtime) === digest, slug + ' runtime checksum differs');
+    await fs.writeFile(path.join(demoTarget, localName(name)), runtime);
+  }
+  console.log('[Godot] verified ' + slug + ' ' + version + ' pack and runtime');
+}
