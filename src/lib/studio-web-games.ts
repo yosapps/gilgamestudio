@@ -219,16 +219,54 @@ export function azureWebGame(locale: Locale): Game {
   };
 }
 
+export const YONAKI_SLUG = 'yonaki-kosha';
+export const YONAKI_PLAY_URL = '/web-games/yonaki-kosha/v1.0.0/index.html';
+const YONAKI_ART = '/art/yonaki-kosha/';
+
+export function yonakiWebGame(locale: Locale): Game {
+  const en = locale === 'en';
+  return {
+    id: 'e55ddafd-7504-4ef9-9de8-1302754489e3',
+    slug: YONAKI_SLUG,
+    title: en ? 'Yonaki Kosha' : '夜鳴校舎',
+    description: en
+      ? 'Explore an abandoned school at midnight, photograph five anomalies and escape before the woman in white catches you. A free first-person 3D horror game. Contains sudden sounds and flashing effects.'
+      : '深夜の旧校舎で5つの異変を撮影し、白い女から逃れて非常口へ。ブラウザで無料で遊べる一人称3Dホラー。急な効果音と光の点滅があります。',
+    body: en
+      ? 'Follow clues through the dark school corridor and frame each anomaly with your camera. Looking at the woman in white stops her, and photographing her temporarily drives her away. Two endings depend on your actions. Review the photographs at the end. Keyboard and mouse and on-screen touch controls are supported; mobile hardware has not yet been verified. WASD moves, Shift runs, mouse looks, Space or click takes a photo, Q turns, and P or Esc pauses. Touch uses the left stick, swipe and camera button. Adjust volume, sensitivity, brightness and reduced flashing/shake in Settings. The game is in Japanese. WebGL 2 required; no real camera, microphone, account or installation is needed.'
+      : '手がかりを頼りに夜の校舎を探索し、異変をカメラに収めよう。白い女は視界に入れると動きを止め、撮影で一時的に退けられます。行動によって2種類の結末へ分岐し、撮った写真を結果画面で振り返れます。\n\nPCはWASDで移動、Shiftで走る、マウスで視点、クリックまたはSpaceで撮影、Qで振り向く、P/Escで一時停止。スマホは左スティック・スワイプ・撮影ボタンに対応しています。スマホ実機は未確認のため、PCまたは横画面推奨です。\n\n急な音や恐怖演出・点滅があります。設定から音量・感度・明るさ・点滅や画面揺れの軽減を調整できます。写真はゲーム内だけで作成され、実際のカメラ・マイクへのアクセスは不要です。WebGL 2対応ブラウザでお楽しみください。',
+    card_art: YONAKI_ART + 'key-art.webp',
+    card_summary: en ? 'Photograph five anomalies and escape the haunted school.' : '5つの異変を撮影し、深夜の旧校舎から脱出せよ。',
+    cover_url: YONAKI_ART + 'title.jpg',
+    genre: en ? 'First-person 3D horror' : '一人称3Dホラー',
+    source_genre: '一人称3Dホラー',
+    content_locale: locale,
+    development_status: 'プロトタイプ',
+    status: 'published',
+    sort_order: -6,
+    release_date: null,
+    tags: en ? ['Browser game', 'Horror', '3D'] : ['ブラウザゲーム', 'ホラー', '3D'],
+    technologies: ['Three.js', 'WebGL 2', 'Web Audio'],
+    screenshots: ['title', 'gameplay', 'photograph', 'mobile-play'].map(name => YONAKI_ART + name + '.jpg'),
+    trailer_url: '',
+    primary_action: 'demo',
+    primary_url: YONAKI_PLAY_URL,
+    external_links: [],
+    created_at: '2027-01-01T12:19:00Z',
+    updated_at: '2027-01-01T12:19:00Z',
+  };
+}
+
 // All shipped browser games remain visible without a Supabase migration.
 // Published CMS records of matching slugs take precedence independently.
 export function withStudioWebGames(games: Game[], locale: Locale): Game[] {
   const slugs = new Set(games.map((game) => game.slug));
-  const additions = [studioWebGame(locale), satoyamaWebGame(locale), horrorWebGame(locale), yggdrasilWebGame(locale), azureWebGame(locale)].filter(
+  const additions = [studioWebGame(locale), satoyamaWebGame(locale), horrorWebGame(locale), yggdrasilWebGame(locale), azureWebGame(locale), yonakiWebGame(locale)].filter(
     (game) => !slugs.has(game.slug),
   );
   return [...additions, ...games];
 }
 
 export function isStudioWebArt(url: string): boolean {
-  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART) || url.startsWith(HORROR_ART) || url.startsWith(YGGDRASIL_ART) || url.startsWith(AZURE_ART);
+  return url.startsWith('/art/gilgame-survivors/') || url.startsWith(SATOYAMA_ART) || url.startsWith(HORROR_ART) || url.startsWith(YGGDRASIL_ART) || url.startsWith(AZURE_ART) || url.startsWith(YONAKI_ART);
 }

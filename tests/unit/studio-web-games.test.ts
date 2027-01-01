@@ -1,6 +1,9 @@
 import { expect, it } from 'vitest';
 import {
   studioWebGame,
+  yonakiWebGame,
+  YONAKI_SLUG,
+  YONAKI_PLAY_URL,
   yggdrasilWebGame,
   azureWebGame,
   YGGDRASIL_SLUG,
@@ -26,11 +29,13 @@ import path from 'node:path';
 it('adds all playable studio games to both locales without a DB migration', () => {
   const ja = withStudioWebGames([], 'ja');
   const en = withStudioWebGames([], 'en');
-  expect(ja.map((g) => g.slug)).toEqual(['gilgame-survivors', SATOYAMA_SLUG, HORROR_SLUG, YGGDRASIL_SLUG, AZURE_SLUG]);
-  expect(en.map((g) => g.content_locale)).toEqual(['en', 'en', 'en', 'en', 'en']);
+  expect(ja.map((g) => g.slug)).toEqual(['gilgame-survivors', SATOYAMA_SLUG, HORROR_SLUG, YGGDRASIL_SLUG, AZURE_SLUG, YONAKI_SLUG]);
+  expect(en.map((g) => g.content_locale)).toEqual(['en', 'en', 'en', 'en', 'en', 'en']);
   expect(ja[1].title).toBe('里山町');
   expect(en[1].title).toBe('Satoyama Village');
   expect(ja[3].title).toBe('ユグドラシルオンライン');
+  expect(ja[5].title).toBe('夜鳴校舎');
+  expect(primaryAction(ja[5])?.url).toBe(YONAKI_PLAY_URL);
   expect(ja[4].title).toContain('蒼雷の誓い');
   expect(primaryAction(ja[3])?.url).toBe(YGGDRASIL_PLAY_URL);
   expect(primaryAction(ja[4])?.url).toBe(AZURE_PLAY_URL);
@@ -51,12 +56,12 @@ it('adds all playable studio games to both locales without a DB migration', () =
 it('independently preserves published CMS records without duplicating games', () => {
   const cms = { ...studioWebGame('ja'), description: 'CMS controlled' };
   const sat = { ...satoyamaWebGame('ja'), description: 'CMS controlled Satoyama' };
-  expect(withStudioWebGames([cms], 'ja')).toEqual([satoyamaWebGame('ja'), horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), cms]);
-  expect(withStudioWebGames([sat], 'ja')).toEqual([studioWebGame('ja'), horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), sat]);
-  expect(withStudioWebGames([cms, sat], 'ja')).toEqual([horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), cms, sat]);
+  expect(withStudioWebGames([cms], 'ja')).toEqual([satoyamaWebGame('ja'), horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), yonakiWebGame('ja'), cms]);
+  expect(withStudioWebGames([sat], 'ja')).toEqual([studioWebGame('ja'), horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), yonakiWebGame('ja'), sat]);
+  expect(withStudioWebGames([cms, sat], 'ja')).toEqual([horrorWebGame('ja'), yggdrasilWebGame('ja'), azureWebGame('ja'), yonakiWebGame('ja'), cms, sat]);
   const horror = {...horrorWebGame('ja'), description: 'CMS controlled Horror'};
-  expect(withStudioWebGames([cms, sat, horror], 'ja')).toEqual([yggdrasilWebGame('ja'), azureWebGame('ja'), cms, sat, horror]);
-  expect(withStudioWebGames([cms, sat, horror, yggdrasilWebGame('ja'), azureWebGame('ja')], 'ja')).toHaveLength(5);
+  expect(withStudioWebGames([cms, sat, horror], 'ja')).toEqual([yggdrasilWebGame('ja'), azureWebGame('ja'), yonakiWebGame('ja'), cms, sat, horror]);
+  expect(withStudioWebGames([cms, sat, horror, yggdrasilWebGame('ja'), azureWebGame('ja'), yonakiWebGame('ja')], 'ja')).toHaveLength(6);
 });
 it('does not allow arbitrary relative URLs from other records', () => {
   const game = { ...studioWebGame('ja'), slug: 'other' };
@@ -96,4 +101,10 @@ it('keeps the new demo URLs isolated by game slug', () => {
   expect(primaryAction({...yggdrasilWebGame('ja'), slug: 'other'})).toBeNull();
   expect(primaryAction({...azureWebGame('ja'), primary_url: YGGDRASIL_PLAY_URL})).toBeNull();
   expect(primaryAction({...azureWebGame('ja'), primary_action: 'none'})).toBeNull();
+});
+
+it('keeps Yonaki Kosha local URL restricted to its own published slug', () => {
+  expect(primaryAction({...yonakiWebGame('ja'), slug: 'other'})).toBeNull();
+  expect(primaryAction({...yonakiWebGame('en'), primary_action: 'none'})).toBeNull();
+  expect(yonakiWebGame('ja').description).toContain('点滅');
 });
