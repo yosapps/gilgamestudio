@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "yggdrasil-online",
+    "version": "2026-12-22",
+    "pack": "index-2026-12-22.pck",
+    "bytes": 27826364,
+    "sha256": "9d32900753d5c89f6f61542ba7dbf531e6c9eb91dbf4a7b25b548956b6a84811",
+    "parts": 19
+  },
+  {
+    "slug": "azure-thunder-oath",
+    "version": "chapter-6",
+    "pack": "index-chapter-6.pck",
+    "bytes": 93745416,
+    "sha256": "59ed6c3bac23571602ba1b2d5a773139587503916b0aa4f57b0f2ecc00ea4866",
+    "parts": 32
+  }
+]

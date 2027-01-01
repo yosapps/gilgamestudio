@@ -14,6 +14,8 @@ export default defineConfig([
     'next-env.d.ts',
     'public/web-games/gilgame-survivors/v*/index*.js',
     'public/web-games/gilgame-horror-novels/v*/index*.js',
+    'public/web-games/yggdrasil-online/v*/index*.js',
+    'public/web-games/azure-thunder-oath/v*/index*.js',
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
