@@ -16,6 +16,7 @@ export default defineConfig([
     'public/web-games/gilgame-horror-novels/v*/index*.js',
     'public/web-games/yggdrasil-online/v*/index*.js',
     'public/web-games/azure-thunder-oath/v*/index*.js',
+    'public/web-games/yonaki-kosha/v*/assets/*.js',
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,

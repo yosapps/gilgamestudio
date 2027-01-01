@@ -1,4 +1,4 @@
-import { SURVIVORS_LEGACY_PLAY_URL, SURVIVORS_PLAY_URL, SURVIVORS_SLUG, SATOYAMA_SLUG, SATOYAMA_PLAY_URL, HORROR_SLUG, HORROR_PLAY_URL, HORROR_LEGACY_PLAY_URL, YGGDRASIL_SLUG, YGGDRASIL_PLAY_URL, AZURE_SLUG, AZURE_PLAY_URL } from './studio-web-games';
+import { SURVIVORS_LEGACY_PLAY_URL, SURVIVORS_PLAY_URL, SURVIVORS_SLUG, SATOYAMA_SLUG, SATOYAMA_PLAY_URL, HORROR_SLUG, HORROR_PLAY_URL, HORROR_LEGACY_PLAY_URL, YGGDRASIL_SLUG, YGGDRASIL_PLAY_URL, AZURE_SLUG, AZURE_PLAY_URL, YONAKI_SLUG, YONAKI_PLAY_URL } from './studio-web-games';
 import type { Game, Post, PostTranslation, GameTranslation } from './types';
 import type { Locale } from './locale';
 export function localePath(value: string, locale: Locale): string {
@@ -70,6 +70,9 @@ export function primaryAction(game: Game) {
   }
   if ((game.slug === YGGDRASIL_SLUG && chosen === YGGDRASIL_PLAY_URL) || (game.slug === AZURE_SLUG && chosen === AZURE_PLAY_URL)) {
     return { label: 'ブラウザで遊ぶ', url: chosen };
+  }
+  if (game.slug === YONAKI_SLUG && chosen === YONAKI_PLAY_URL) {
+    return { label: 'ブラウザで遊ぶ', url: YONAKI_PLAY_URL };
   }
   const steam = (() => {
     try {

@@ -90,7 +90,7 @@ test('トップの作品から詳細とブラウザ版を選べる', async ({ pa
   await page.locator('.hero-down').click();
   await expect(page).toHaveURL(/#selected$/);
   const cards = page.locator('#selected .game-tile');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   for (const card of await cards.all()) {
     const detail = card.locator('.game-card');
     await expect(detail).toHaveAttribute('href', /^\/games\//);

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; object-src 'none'; base-uri 'none'">
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#030708" />
+    <title>夜鳴校舎 ｜ YONAKI KOSHA</title>
+    <link rel="preload" as="image" href="./hall.png" />
+    <link rel="icon" type="image/svg+xml" href="./rec.svg" />
+    <script type="module" crossorigin src="./assets/index-CjgjH4hH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CoDN3a1r.css">
+  </head>
+  <body>
+    <svg class="assets" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <filter id="rough" x="-15%" y="-30%" width="130%" height="160%">
+          <feTurbulence type="fractalNoise" baseFrequency=".018 .56" numOctaves="3" result="t" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="t"
+            scale="24"
+            xChannelSelector="R"
+            yChannelSelector="B"
+          />
+        </filter>
+        <linearGradient id="ink">
+          <stop stop-color="#8e080b" stop-opacity=".35" />
+          <stop offset=".32" stop-color="#c20d11" />
+          <stop offset=".66" stop-color="#ab060c" />
+          <stop offset="1" stop-color="#820108" stop-opacity=".25" />
+        </linearGradient>
+        <symbol viewBox="0 0 320 70" id="paint">
+          <path
+            filter="url(#rough)"
+            fill="url(#ink)"
+            d="M8 22L80 16 49 11 227 6 195 10 294 9 273 16 316 19 296 24 301 40 259 44 305 47 177 55 209 59 18 62 47 54 6 52 28 46 12 45 19 34 2 30 88 21Z"
+          />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24"><path d="M5.5 3.5 20 12 5.5 20.5Z" /></symbol>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path d="M12 6Q8 3 2 4v15q5-1 10 2 5-3 10-2V4q-6-1-10 2v15" />
+        </symbol>
+        <symbol id="gear" viewBox="0 0 24 24">
+          <path
+            d="M10 2h4l.6 2.6 2.3 1.3 2.6-.7 2 3.5-1.9 1.9v2.8l1.9 1.9-2 3.5-2.6-.7-2.3 1.3L14 22h-4l-.6-2.6-2.3-1.3-2.6.7-2-3.5 1.9-1.9v-2.8L2.5 8.7l2-3.5 2.6.7 2.3-1.3Z"
+          />
+          <circle cx="12" cy="12" r="3.3" />
+        </symbol>
+        <symbol id="phones" viewBox="0 0 24 24">
+          <path d="M3 16v-4a9 9 0 0 1 18 0v4" />
+          <rect x="3" y="12" width="5" height="9" rx="1.7" />
+          <rect x="16" y="12" width="5" height="9" rx="1.7" />
+        </symbol>
+        <symbol id="volume" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3ZM15.5 8q4 4 0 8M18.5 5q7 7 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M3 9h4l5-4v14l-5-4H3Zm13 1 5 5m0-5-5 5" />
+        </symbol>
+        <symbol id="expand" viewBox="0 0 24 24">
+          <path d="M9 3H3v6M15 3h6v6M3 15v6h6m12-6v6h-6" />
+        </symbol>
+        <symbol id="shrink" viewBox="0 0 24 24">
+          <path d="M3 9h6V3m6 0v6h6M9 21v-6H3m12 6v-6h6" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+        <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16" /></symbol>
+        <symbol id="camera" viewBox="0 0 24 24">
+          <path d="M3 7h4l2-3h6l2 3h4q1 0 1 1v11q0 1-1 1H3q-1 0-1-1V8q0-1 1-1Z" />
+          <circle cx="12" cy="13" r="4" />
+        </symbol>
+      </defs>
+    </svg>
+    <div id="backdrop"></div>
+    <canvas id="scene" hidden></canvas>
+    <div id="grain"></div>
+    <div id="danger"></div>
+    <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="record"><b></b>REC<span id="clock">00:00:00</span></div>
+    <div id="battery" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <main id="home">
+      <h1><img src="./logo.png" alt="夜鳴校舎" /></h1>
+      <div class="latin">YONAKI KOSHA</div>
+      <nav class="choices" aria-label="メインメニュー">
+        <button id="start">
+          <svg><use href="#play" /></svg>ゲーム開始
+        </button>
+        <button data-open="guide">
+          <svg><use href="#book" /></svg>遊び方
+        </button>
+        <button data-open="settings">
+          <svg><use href="#gear" /></svg>設定
+        </button>
+      </nav>
+    </main>
+    <footer>
+      <div>
+        <svg><use href="#phones" /></svg>ヘッドホン推奨
+      </div>
+      <div>
+        <button id="sound" aria-label="消音">
+          <svg><use href="#volume" /></svg>
+        </button>
+        <button id="full" aria-label="全画面">
+          <svg><use href="#expand" /></svg>
+        </button>
+      </div>
+    </footer>
+    <section id="hud" hidden>
+      <button id="stop" aria-label="一時停止">
+        <svg><use href="#pause" /></svg>
+      </button>
+      <div id="count">
+        <svg><use href="#camera" /></svg><b>0</b> / 5
+      </div>
+      <div id="aim"><i></i><i></i><i></i><i></i><b></b><span></span></div>
+      <div id="task"></div>
+      <div id="line"></div>
+      <div id="keys">WASD　移動　 /　 マウス　視点　 /　 クリック　撮影　 /　 Q　振り向く</div>
+      <div id="photo">
+        <canvas width="224" height="147"></canvas>
+        <div></div>
+      </div>
+      <div id="mobile">
+        <div id="stick"><i></i></div>
+        <button id="shoot" aria-label="撮影">
+          <svg><use href="#camera" /></svg>
+        </button>
+        <button id="turn" aria-label="振り向く">↶</button>
+      </div>
+    </section>
+    <div id="flash"></div>
+    <div id="loading" hidden>再生準備中<span>...</span></div>
+
+    <dialog id="guide">
+      <h2>遊び方</h2>
+      <p>校舎に残る<strong>５つの異変</strong>を撮影し、非常口から脱出してください。</p>
+      <p>
+        手がかりを頼りに異変に近づくと、照準が<strong>赤く</strong>なります。足音が近づいたら振り向いて。白い女は視界に入れると動きを止め、撮影すると一時的に消えます。
+      </p>
+      <dl class="desktop">
+        <dt>移動 / 走る</dt>
+        <dd>W A S D　/　Shift</dd>
+        <dt>視点 / 振り向く</dt>
+        <dd>マウス　/　Q</dd>
+        <dt>撮影</dt>
+        <dd>クリック　/　Space</dd>
+        <dt>一時停止</dt>
+        <dd>Esc　/　P</dd>
+      </dl>
+      <dl class="touch">
+        <dt>移動 / 走る</dt>
+        <dd>左スティックを倒す</dd>
+        <dt>視点</dt>
+        <dd>画面をスワイプ</dd>
+        <dt>撮影 / 振り向く</dt>
+        <dd>カメラ　/　↶</dd>
+      </dl>
+      <small>急な音や光の点滅があります。設定で演出を軽減できます。</small>
+    </dialog>
+    <dialog id="settings">
+      <h2>設定</h2>
+      <label>音量 <output></output><input id="level" type="range" min="0" max="100" /></label>
+      <label>視点感度 <output></output><input id="sense" type="range" min="25" max="200" /></label>
+      <label>明るさ <output></output><input id="light" type="range" min="70" max="170" /></label>
+      <label>点滅・画面揺れを軽減<input id="gentle" type="checkbox" /></label>
+    </dialog>
+    <dialog id="pauseMenu">
+      <h2>一時停止</h2>
+      <div class="choices">
+        <button id="resume">再開する</button>
+        <button data-open="guide">遊び方</button>
+        <button data-open="settings">設定</button>
+        <button data-home>タイトルへ</button>
+      </div>
+    </dialog>
+    <dialog id="result">
+      <h2></h2>
+      <div class="stats"></div>
+      <div class="film"></div>
+      <strong></strong>
+      <p></p>
+      <small></small>
+      <div class="choices">
+        <button id="retry">もう一度</button><button data-home>タイトルへ</button>
+      </div>
+    </dialog>
+    <dialog id="error">
+      <h2>再生エラー</h2>
+      <p></p>
+    </dialog>
+  </body>
+</html>
