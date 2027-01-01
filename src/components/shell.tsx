@@ -19,13 +19,17 @@ export async function Header() {
         aria-label={`${settings.site_name} ${t('ホーム')}`}
       >
         <Image
-          src="/art/gilgame-mark.svg"
-          width={48}
-          height={41}
+          className="brand-logo"
+          src="/logo.png"
+          width={78}
+          height={78}
           alt=""
           loading="eager"
         />
-        <span>{settings.site_name}</span>
+        <span>
+          {settings.site_name}
+          <small>SMALL STEPS. SPARKLING ADVENTURES.</small>
+        </span>
       </Link>
       <SiteNav />
     </header>
