@@ -173,6 +173,8 @@ export const english: Record<string, string> = {
   開発の舞台裏へ: 'Behind the scenes',
   'ワクワクを、遊べる形に。': 'A little wonder, ready to play.',
   すべてのゲーム: 'All games',
+  ゲーム作品: 'Featured games',
+  開発日誌: 'Dev log',
   '← すべてのゲーム': '← All games',
   '水色のからだ、金色の甲羅、青いクリスタルが目印のギルガメ':
     'Gilgame, a sky-blue turtle with a golden shell and a blue crystal',

@@ -61,7 +61,8 @@ it('Satoyama opens its existing external origin, preserving local browser save s
 });
 it('every studio cover and screenshot is available as a static optimized-size file', () => {
   for (const game of withStudioWebGames([], 'ja')) {
-    for (const url of [game.cover_url, ...game.screenshots]) {
+    expect(game.card_summary).toBeTruthy();
+    for (const url of [game.card_art!, game.cover_url, ...game.screenshots]) {
       expect(isStudioWebArt(url)).toBe(true);
       const file = path.join(process.cwd(), 'public', url);
       expect(fs.statSync(file).size).toBeGreaterThan(0);

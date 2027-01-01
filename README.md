@@ -1,6 +1,6 @@
 # Gilgame studio
 
-インディーゲーム開発者向けの公式サイトと管理CMS。Next.js App Router / React / TypeScript strict / Tailwind CSS / shadcn形式のRadix UIコンポーネント / Motion / React Three Fiber / Supabase / Tiptapで構築しています。
+インディーゲーム開発者向けの公式サイトと管理CMS。Next.js App Router / React / TypeScript strict / Tailwind CSS / shadcn形式のRadix UIコンポーネント / Motion / Canvas 2D / Supabase / Tiptapで構築しています。
 
 ギルガメの水色・金色と、ロゴのクリスタルを基調にしたデザインです。ブランド素材と設定変更は[ブランドガイド](docs/gilgame-brand.md)、実行済みのチェックは[検証結果](docs/verification.md)を参照してください。
 
@@ -44,7 +44,7 @@ src/app/(public)/       ホーム、ゲーム、ブログ、About、Contact
 src/app/login/          Supabase Authログイン / Server Actions
 src/app/admin/          認証・DB権限で保護されたCMS
 src/app/api/admin/      サーバー側検証付き保存・削除・画像API
-src/components/        3D、Tiptap、フォーム、公開UI
+src/components/        Canvas、Tiptap、フォーム、公開UI
 src/components/ui/     Radix / shadcn形式のUIプリミティブ
 src/lib/               Supabase、公開データ、Zod、型、UI辞書
 src/proxy.ts           管理経路のセッション更新
@@ -55,9 +55,9 @@ tests/db/              PostgreSQL実機でのRLS / CRUD
 tests/e2e/             Playwright PC / モバイル
 ```
 
-公開サイトは日本語・英語に対応しています。日本語は既存URL（例 /games）、英語は専用URL（例 /en/games）で表示します。初回のホームアクセスでは保存した選択とブラウザーの言語設定から選び、英語なら /en に案内します。個別ページはURLで言語が決まります。ヘッダーの「日本語 / EN」は同じページの言語別URLに切り替え、検索条件とフラグメントを保ちます。選択はCookieに1年間保存します。Cookieが無効でもURLによる言語切り替えは利用できます。IPによる位置情報取得は行いません。
+公開サイトは日本語・英語に対応しています。日本語は既存URL（例 /games）、英語は専用URL（例 /en/games）で表示します。初回のホームアクセスでは保存した選択とブラウザーの言語設定から選び、英語なら /en に案内します。個別ページはURLで言語が決まります。ヘッダーの「JP / EN」は同じページの言語別URLに切り替え、検索条件とフラグメントを保ちます。選択はCookieに1年間保存します。Cookieが無効でもURLによる言語切り替えは利用できます。IPによる位置情報取得は行いません。
 
-日本語フォントはセルフホストの **M PLUS Rounded 1c**、欧文は **Space Grotesk** です。UIの英訳は `src/lib/translations.ts` で管理します。ブログ・ゲームの英語版はCMSの「English」から登録でき、Supabaseの `post_translations` / `game_translations` に保存されます。管理CMSの操作ラベルは日本語です。
+日本語フォントはセルフホストの **M PLUS Rounded 1c**、欧文は **Space Grotesk** と **Nunito** です。UIの英訳は `src/lib/translations.ts` で管理します。ブログ・ゲームの英語版はCMSの「English」から登録でき、Supabaseの `post_translations` / `game_translations` に保存されます。管理CMSの操作ラベルは日本語です。
 
 ### ブログ・ゲームの英語版
 

@@ -1,68 +1,80 @@
 'use client';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useRef, useSyncExternalStore } from 'react';
-import type { Group } from 'three';
-const subscribe = (callback: () => void) => {
-  const media = matchMedia('(prefers-reduced-motion: reduce)');
-  media.addEventListener('change', callback);
-  return () => media.removeEventListener('change', callback);
-};
-function Crystals() {
-  const group = useRef<Group>(null);
-  useFrame(({ clock, pointer }) => {
-    if (group.current) {
-      group.current.rotation.y =
-        Math.sin(clock.elapsedTime * 0.2) * 0.12 + pointer.x * 0.06;
-      group.current.position.y = Math.sin(clock.elapsedTime * 0.6) * 0.09;
+
+import { useEffect, useRef } from 'react';
+
+// Percentage positions on the landscape, leaving Gilgame's face clear.
+const glints = [
+  [58, 36],
+  [88, 20],
+  [63, 72],
+  [96, 56],
+  [61, 15],
+  [86, 67],
+  [56, 58],
+  [91, 41],
+  [78, 81],
+  [94, 75],
+];
+
+export default function Scene() {
+  const ref = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const { width, height } = canvas;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let visible = false;
+    let timer: number | undefined;
+    let frame = 0;
+
+    const draw = () => {
+      ctx.clearRect(0, 0, width, height);
+      glints.forEach(([left, top], i) => {
+        const glow = Math.sin(frame / 6 + i * 2.4);
+        if (glow <= 0) return;
+        const x = Math.round((left * width) / 100);
+        const y = Math.round((top * height) / 100);
+        const size = Math.round(glow * 3);
+        ctx.fillStyle = i % 2 ? '#fff4a4' : '#ffffff';
+        ctx.globalAlpha = glow;
+        ctx.fillRect(x - size, y, size * 2 + 1, 1);
+        ctx.fillRect(x, y - size, 1, size * 2 + 1);
+        if (size === 3) ctx.fillRect(x - 1, y - 1, 3, 3);
+      });
+      frame++;
+    };
+
+    function sync() {
+      window.clearInterval(timer);
+      if (!visible || document.hidden) return;
+      draw();
+      if (!reduced.matches) timer = window.setInterval(draw, 125);
     }
-  });
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(canvas);
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      reduced.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, []);
+
   return (
-    <group ref={group}>
-      {[
-        [-2.1, 1.1, 0.5],
-        [2.1, 1.4, -0.5],
-        [1.9, -1.4, 0],
-        [-1.7, -1.3, -0.4],
-      ].map((position, i) => (
-        <mesh
-          key={i}
-          position={position as [number, number, number]}
-          rotation={[0.1, Math.PI / 4, i % 2 ? 0.35 : -0.35]}
-          scale={[0.28, i === 0 ? 0.7 : 0.45, 0.28]}
-        >
-          <octahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial
-            color={i % 2 ? '#1b8deb' : '#6de5f5'}
-            metalness={0.18}
-            roughness={0.24}
-            flatShading
-          />
-        </mesh>
-      ))}
-    </group>
-  );
-}
-export default function Scene({ active }: { active: boolean }) {
-  const reduced = useSyncExternalStore(
-    subscribe,
-    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
-    () => true,
-  );
-  if (reduced) return null;
-  return (
-    <Canvas
-      aria-hidden="true"
+    <canvas
+      ref={ref}
       className="hero-canvas"
-      frameloop={active ? 'always' : 'never'}
-      dpr={[1, 1.25]}
-      camera={{ position: [0, 0, 7], fov: 48 }}
-      gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
-      fallback={null}
-    >
-      <ambientLight intensity={1.7} />
-      <directionalLight position={[2, 4, 5]} intensity={3} />
-      <pointLight position={[-3, -1, 3]} intensity={8} color="#39ceff" />
-      <Crystals />
-    </Canvas>
+      width={720}
+      height={320}
+      aria-hidden="true"
+    />
   );
 }

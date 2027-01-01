@@ -3,6 +3,7 @@ import { alternates, localePath } from '@/lib/features';
 import { getLocale, getTranslator } from '@/lib/locale-server';
 import type { Metadata } from 'next';
 import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/nunito';
 import '@fontsource/m-plus-rounded-1c/400.css';
 import '@fontsource/m-plus-rounded-1c/500.css';
 import '@fontsource/m-plus-rounded-1c/700.css';
