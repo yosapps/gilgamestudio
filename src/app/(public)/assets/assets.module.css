@@ -181,3 +181,22 @@
     padding: 22px;
   }
 }
+
+.syncStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+.syncStatus a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.syncWarning {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+}
